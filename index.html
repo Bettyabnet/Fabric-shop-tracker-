@@ -54,6 +54,7 @@ body[data-theme="charcoal"] .notice,body[data-theme="charcoal"] .calc,body[data-
 body[data-theme="charcoal"] .secondary{color:#f0e6d1}
 .theme-select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:10px 12px;font-size:16px}
 .record{cursor:pointer}.record:active{transform:scale(.995)}
+.record-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.record-filter-grid .btn{width:100%;min-width:0}.record-filter-grid .btn.active{background:var(--blue);color:#fff;box-shadow:0 4px 12px #00000012}
 .record-actions{display:flex;gap:8px;margin-top:10px}.record-actions button{flex:1}
 .detail-backdrop{position:fixed;inset:0;z-index:80;background:#17171788;display:none;align-items:flex-end;justify-content:center;padding:12px}
 .detail-backdrop.open{display:flex}.detail-sheet{width:min(600px,100%);max-height:85vh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 18px 60px #0004}
@@ -188,7 +189,7 @@ button,.btn,.navbtn,select{touch-action:manipulation}
 
 <section class="page" id="page-records">
  <div class="page-head"><div><h2 data-i="records">Records</h2><p data-i="recordsSubtitle">Review recent business activity.</p></div></div>
- <div class="form-grid" style="margin-bottom:12px"><button class="btn secondary" id="show-record-del" data-i="deliveries">Deliveries</button><button class="btn secondary" id="show-record-pay" data-i="payments">Payments</button><button class="btn secondary" id="show-record-all" data-i="allRecords">All records</button></div>
+ <div class="record-filter-grid" role="group" aria-label="Record type"><button class="btn secondary active" id="show-record-del" data-i="deliveries" aria-pressed="true">Deliveries</button><button class="btn secondary" id="show-record-pay" data-i="payments" aria-pressed="false">Payments</button></div>
  <div id="records-list" class="record-list"></div>
 </section>
 
@@ -257,7 +258,7 @@ let materials=read(KEYS.materials,null)||DEFAULT_MATERIALS.map(x=>({...x}));
  const used=new Set(); let next=Math.max(0,...materials.map(m=>Number(m.id)||0))+1;
  materials=materials.map(m=>{let id=Number(m.id);if(!Number.isFinite(id)||used.has(id)){while(used.has(next))next++;id=next++;}used.add(id);return {...m,id};});
 })();
-let recordMode='all';
+let recordMode='del';
 let detailRecordRef=null;
 function read(k,fallback){try{const v=localStorage.getItem(k);return v===null?fallback:JSON.parse(v)}catch(e){return fallback}}
 function saveAll(){localStorage.setItem(KEYS.del,JSON.stringify(deliveries));localStorage.setItem(KEYS.sal,JSON.stringify(sales));localStorage.setItem(KEYS.pay,JSON.stringify(payments));localStorage.setItem(KEYS.materials,JSON.stringify(materials))}
@@ -357,8 +358,8 @@ function renderRecentDeliveries(){
 }
 function renderRecords(){
  const el=document.getElementById('records-list');let items=[];
- if(recordMode==='all'||recordMode==='del')deliveries.forEach((x,i)=>items.push({...x,_type:'del',_index:i,_amount:x.totalCost}));
- if(recordMode==='all'||recordMode==='pay')payments.forEach((x,i)=>items.push({...x,_type:'pay',_index:i,_amount:x.amount}));
+ if(recordMode==='del')deliveries.forEach((x,i)=>items.push({...x,_type:'del',_index:i,_amount:x.totalCost}));
+ if(recordMode==='pay')payments.forEach((x,i)=>items.push({...x,_type:'pay',_index:i,_amount:x.amount}));
  items.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(Number(b.id)||0)-(Number(a.id)||0));
  el.innerHTML=items.length?items.slice(0,100).map(x=>{const title=x._type==='del'?(x.material||x.item):(lang==='en'?'Supplier payment':'ለአቅራቢ ክፍያ');const type=x._type==='del'?tr('delivery'):tr('payment');const sub=x._type==='del'?`${fmt(x.qty)} ${safe(x.unit||'meter')} · ${fmt(x.rolls)} rolls`:(x.method||'');return `<div class="record" data-detail-type="${x._type}" data-detail-index="${x._index}"><div class="row"><strong>${safe(title)}</strong><strong>${money(x._amount)}</strong></div><div class="hint">${safe(type)} · ${safe(x.date||'')} ${sub?'· '+sub:''}</div><div class="hint">${lang==='en'?'Tap card for all details':'ሁሉንም ዝርዝር ለማየት ይንኩ'}</div><div class="record-actions"><button class="btn secondary small" data-record-edit="${x._type}:${x._index}">${safe(tr('edit'))}</button><button class="btn danger small" data-record-delete="${x._type}:${x._index}">${safe(tr('delete'))}</button></div></div>`}).join(''):'<div class="empty">'+safe(tr('emptyRecords'))+'</div>';
  el.querySelectorAll('[data-detail-index]').forEach(card=>card.onclick=e=>{if(e.target.closest('button'))return;showRecordDetails(card.dataset.detailType,Number(card.dataset.detailIndex))});
@@ -370,7 +371,7 @@ function showRecordDetails(type,index){const x=type==='del'?deliveries[index]:pa
 }
 function closeRecordDetails(){document.getElementById('record-detail').classList.remove('open');detailRecordRef=null}
 document.getElementById('close-detail').onclick=closeRecordDetails;document.getElementById('detail-close-bottom').onclick=closeRecordDetails;document.getElementById('record-detail').onclick=e=>{if(e.target.id==='record-detail')closeRecordDetails()};
-[['show-record-del','del'],['show-record-pay','pay'],['show-record-all','all']].forEach(([id,mode])=>document.getElementById(id).onclick=()=>{recordMode=mode;renderRecords()});
+[['show-record-del','del'],['show-record-pay','pay']].forEach(([id,mode])=>document.getElementById(id).onclick=()=>{recordMode=mode;[['show-record-del','del'],['show-record-pay','pay']].forEach(([buttonId,buttonMode])=>{const button=document.getElementById(buttonId);const active=buttonMode===mode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});renderRecords()});
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('lang-toggle').onclick=()=>{lang=lang==='en'?'am':'en';localStorage.setItem(KEYS.lang,lang);applyLanguage()};
 document.getElementById('theme-select').onchange=e=>applyTheme(e.target.value);
