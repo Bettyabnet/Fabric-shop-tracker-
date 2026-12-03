@@ -45,14 +45,11 @@ main{padding:17px 14px 25px}.page{display:none;animation:appear .18s ease}.page.
  <div class="metrics">
   <div class="metric blue"><div class="ico">📦</div><div class="lbl" data-i="delivered">Total deliveries</div><strong id="m-delivered">Birr 0.00</strong></div>
   <div class="metric red"><div class="ico">🧾</div><div class="lbl" data-i="owed">Owed to supplier</div><strong id="m-owed">Birr 0.00</strong></div>
-  <div class="metric green"><div class="ico">💰</div><div class="lbl" data-i="sales">Sales revenue</div><strong id="m-sales">Birr 0.00</strong></div>
-  <div class="metric amber"><div class="ico">📈</div><div class="lbl" data-i="profit">Sales profit</div><strong id="m-profit">Birr 0.00</strong></div>
  </div>
  <div class="card"><h3 data-i="financialSummary">Financial summary</h3>
   <div class="row"><span class="muted" data-i="deliveredValue">Delivered value</span><strong id="sum-del">Birr 0.00</strong></div><div class="divider"></div>
   <div class="row"><span class="muted" data-i="paid">Payments made</span><strong id="sum-paid">Birr 0.00</strong></div><div class="divider"></div>
   <div class="row"><span data-i="remaining">Remaining balance</span><strong id="sum-owe" style="color:var(--red)">Birr 0.00</strong></div><div class="divider"></div>
-  <div class="row"><span class="muted" data-i="salesCost">Sales cost</span><strong id="sum-cost">Birr 0.00</strong></div>
  </div>
  <div class="card"><h3 data-i="quickActions">Quick actions</h3><div class="form-grid">
   <button class="btn primary" onclick="showPage('delivery')" data-i="newDelivery">+ New delivery</button>
@@ -98,19 +95,6 @@ main{padding:17px 14px 25px}.page{display:none;animation:appear .18s ease}.page.
  <div class="card"><h3 data-i="recentDeliveries">Recent deliveries</h3><div id="recent-deliveries" class="record-list"></div></div>
 </section>
 
-<section class="page" id="page-sales">
- <div class="page-head"><div><h2 data-i="recordSale">Record a sale</h2><p data-i="saleSubtitle">Track revenue and profit.</p></div></div>
- <div class="card">
-  <div class="form-grid"><div class="field"><label data-i="date">Date</label><input type="date" id="s-date"></div><div class="field"><label data-i="unit">Unit</label><select id="s-unit"><option value="meter">Meter</option><option value="kg">Kg</option><option value="piece">Piece</option></select></div></div>
-  <div class="field"><label data-i="fabricName">Fabric name</label><input id="s-item" type="text"></div>
-  <div class="form-grid"><div class="field"><label data-i="quantity">Quantity</label><input id="s-qty" type="number" inputmode="decimal" min="0" step="any"></div><div class="field"><label data-i="costPerUnit">Cost per unit</label><input id="s-cost" type="number" inputmode="decimal" min="0" step="any"></div></div>
-  <div class="field"><label data-i="sellingPrice">Selling price per unit</label><input id="s-sell" type="number" inputmode="decimal" min="0" step="any"></div>
-  <div class="calc"><div class="row"><span data-i="revenue">Revenue</span><strong id="s-revenue">Birr 0.00</strong></div><div class="row"><span data-i="totalCost">Total cost</span><strong id="s-total-cost">Birr 0.00</strong></div><div class="divider"></div><div class="row"><span data-i="profit">Profit</span><strong id="s-profit">Birr 0.00</strong></div></div>
-  <div class="field"><label data-i="customer">Customer (optional)</label><input id="s-customer"></div>
-  <div class="field"><label data-i="notes">Notes (optional)</label><textarea id="s-notes"></textarea></div>
-  <button class="btn primary full" id="add-sale" data-i="saveSale">Save sale</button>
- </div>
-</section>
 
 <section class="page" id="page-payments">
  <div class="page-head"><div><h2 data-i="payments">Payments</h2><p data-i="paymentSubtitle">Record payments to your supplier.</p></div></div>
@@ -127,7 +111,7 @@ main{padding:17px 14px 25px}.page{display:none;animation:appear .18s ease}.page.
 
 <section class="page" id="page-records">
  <div class="page-head"><div><h2 data-i="records">Records</h2><p data-i="recordsSubtitle">Review recent business activity.</p></div></div>
- <div class="form-grid" style="margin-bottom:12px"><button class="btn secondary" id="show-record-del" data-i="deliveries">Deliveries</button><button class="btn secondary" id="show-record-sal" data-i="sales">Sales</button><button class="btn secondary" id="show-record-pay" data-i="payments">Payments</button><button class="btn secondary" id="show-record-all" data-i="allRecords">All records</button></div>
+ <div class="form-grid" style="margin-bottom:12px"><button class="btn secondary" id="show-record-del" data-i="deliveries">Deliveries</button><button class="btn secondary" id="show-record-pay" data-i="payments">Payments</button><button class="btn secondary" id="show-record-all" data-i="allRecords">All records</button></div>
  <div id="records-list" class="record-list"></div>
 </section>
 
@@ -149,7 +133,7 @@ main{padding:17px 14px 25px}.page{display:none;animation:appear .18s ease}.page.
  <div class="card">
   <h3 data-i="storageInfo">Data protection</h3>
   <p class="hint" data-i="storageNote">This app stores data in this browser on this device. Export a backup before changing devices, clearing browser data, or replacing the app.</p>
-  <div class="row"><span class="muted" data-i="deliveryCount">Delivery records</span><strong id="count-del">0</strong></div><div class="row" style="margin-top:8px"><span class="muted" data-i="salesCount">Sales records</span><strong id="count-sal">0</strong></div><div class="row" style="margin-top:8px"><span class="muted" data-i="paymentCount">Payment records</span><strong id="count-pay">0</strong></div>
+  <div class="row"><span class="muted" data-i="deliveryCount">Delivery records</span><strong id="count-del">0</strong></div><div class="row" style="margin-top:8px"><span class="muted" data-i="paymentCount">Payment records</span><strong id="count-pay">0</strong></div>
  </div>
 </section>
 </main>
@@ -158,7 +142,6 @@ main{padding:17px 14px 25px}.page{display:none;animation:appear .18s ease}.page.
  <button class="navbtn active" data-page="dashboard"><span>⌂</span><span data-i="dashboard">Home</span></button>
  <button class="navbtn" data-page="delivery"><span>📦</span><span data-i="delivery">Delivery</span></button>
  <button class="navbtn" data-page="fabrics"><span>🧵</span><span data-i="fabrics">Fabrics</span></button>
- <button class="navbtn" data-page="sales"><span>💰</span><span data-i="sales">Sales</span></button>
  <button class="navbtn" data-page="payments"><span>💳</span><span data-i="payments">Payments</span></button>
  <button class="navbtn" data-page="records"><span>📋</span><span data-i="records">Records</span></button>
  <button class="navbtn" data-page="settings"><span>⚙️</span><span data-i="settings">Settings</span></button>
@@ -255,23 +238,14 @@ document.getElementById('add-delivery').onclick=()=>{
  deliveries.unshift({id:Date.now(),date:val('d-date')||today(),item,unit,rolls,per,price,qty,totalCost,material:mat.name,notes:val('d-notes')});
  saveAll();['d-item','d-rolls','d-per','d-notes'].forEach(id=>document.getElementById(id).value='');document.getElementById('d-fabric').value='';document.getElementById('d-price').value='';updateDeliveryCalc();renderDashboard();renderRecentDeliveries();toast(tr('saved'));
 };
-function updateSaleCalc(){const q=num('s-qty'),cost=num('s-cost'),sell=num('s-sell'),rev=q*sell,c=q*cost;document.getElementById('s-revenue').textContent=money(rev);document.getElementById('s-total-cost').textContent=money(c);document.getElementById('s-profit').textContent=money(rev-c)}
-['s-qty','s-cost','s-sell'].forEach(id=>document.getElementById(id).addEventListener('input',updateSaleCalc));
-document.getElementById('add-sale').onclick=()=>{
- const item=val('s-item'),qty=num('s-qty'),cost=num('s-cost'),sell=num('s-sell');
- if(!item||qty<=0||cost<0||sell<=0){toast(tr('validSale'));return}
- const revenue=qty*sell,totalCost=qty*cost,profit=revenue-totalCost;
- sales.unshift({id:Date.now(),date:val('s-date')||today(),item,unit:document.getElementById('s-unit').value,qty,cost,sell,revenue,totalCost,profit,margin:revenue>0?(profit/revenue*100).toFixed(1):0,customer:val('s-customer'),notes:val('s-notes')});
- saveAll();['s-item','s-qty','s-cost','s-sell','s-customer','s-notes'].forEach(id=>document.getElementById(id).value='');updateSaleCalc();renderDashboard();toast(tr('saved'))
-};
 document.getElementById('add-payment').onclick=()=>{
  const amount=num('p-amount');if(amount<=0){toast(tr('validPayment'));return}
  payments.unshift({id:Date.now(),date:val('p-date')||today(),amount,method:document.getElementById('p-method').value,notes:val('p-notes')});
  saveAll();document.getElementById('p-amount').value='';document.getElementById('p-notes').value='';renderDashboard();toast(tr('saved'))
 };
 function renderDashboard(){
- const delivered=deliveries.reduce((s,d)=>s+(Number(d.totalCost)||0),0),paid=payments.reduce((s,p)=>s+(Number(p.amount)||0),0),revenue=sales.reduce((s,x)=>s+(Number(x.revenue)||0),0),cost=sales.reduce((s,x)=>s+(Number(x.totalCost)||0),0),profit=revenue-cost,owed=delivered-paid;
- [['m-delivered',money(delivered)],['m-owed',money(owed)],['m-sales',money(revenue)],['m-profit',money(profit)],['sum-del',money(delivered)],['sum-paid',money(paid)],['sum-owe',money(owed)],['sum-cost',money(cost)],['p-delivered',money(delivered)],['p-paid',money(paid)],['p-remaining',money(owed)],['count-del',deliveries.length],['count-sal',sales.length],['count-pay',payments.length]].forEach(([id,v])=>document.getElementById(id).textContent=v);
+ const delivered=deliveries.reduce((s,d)=>s+(Number(d.totalCost)||0),0),paid=payments.reduce((s,p)=>s+(Number(p.amount)||0),0),owed=delivered-paid;
+ [['m-delivered',money(delivered)],['m-owed',money(owed)],['sum-del',money(delivered)],['sum-paid',money(paid)],['sum-owe',money(owed)],['p-delivered',money(delivered)],['p-paid',money(paid)],['p-remaining',money(owed)],['count-del',deliveries.length],['count-pay',payments.length]].forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=v});
  document.getElementById('today-label').textContent=today();
 }
 function renderRecentDeliveries(){
@@ -281,12 +255,11 @@ function renderRecentDeliveries(){
 function renderRecords(){
  const el=document.getElementById('records-list');let items=[];
  if(recordMode==='all'||recordMode==='del')items=items.concat(deliveries.map(x=>({...x,_type:'del',_amount:x.totalCost})));
- if(recordMode==='all'||recordMode==='sal')items=items.concat(sales.map(x=>({...x,_type:'sal',_amount:x.revenue})));
  if(recordMode==='all'||recordMode==='pay')items=items.concat(payments.map(x=>({...x,_type:'pay',_amount:x.amount})));
  items.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(Number(b.id)||0)-(Number(a.id)||0));
- el.innerHTML=items.length?items.slice(0,100).map(x=>{const title=x._type==='del'?(x.material||x.item):x._type==='sal'?x.item:(lang==='en'?'Supplier payment':'ለአቅራቢ ክፍያ');const type=x._type==='del'?tr('delivery'):x._type==='sal'?tr('sale'):tr('payment');return `<div class="record"><div class="row"><strong>${safe(title)}</strong><strong>${money(x._amount)}</strong></div><div class="hint">${safe(type)} · ${safe(x.date||'')}</div></div>`}).join(''):'<div class="empty">'+safe(tr('emptyRecords'))+'</div>';
+ el.innerHTML=items.length?items.slice(0,100).map(x=>{const title=x._type==='del'?(x.material||x.item):(lang==='en'?'Supplier payment':'ለአቅራቢ ክፍያ');const type=x._type==='del'?tr('delivery'):tr('payment');return `<div class="record"><div class="row"><strong>${safe(title)}</strong><strong>${money(x._amount)}</strong></div><div class="hint">${safe(type)} · ${safe(x.date||'')}</div></div>`}).join(''):'<div class="empty">'+safe(tr('emptyRecords'))+'</div>';
 }
-[['show-record-del','del'],['show-record-sal','sal'],['show-record-pay','pay'],['show-record-all','all']].forEach(([id,mode])=>document.getElementById(id).onclick=()=>{recordMode=mode;renderRecords()});
+[['show-record-del','del'],['show-record-pay','pay'],['show-record-all','all']].forEach(([id,mode])=>document.getElementById(id).onclick=()=>{recordMode=mode;renderRecords()});
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('lang-toggle').onclick=()=>{lang=lang==='en'?'am':'en';localStorage.setItem(KEYS.lang,lang);applyLanguage()};
 document.getElementById('save-shop').onclick=()=>{localStorage.setItem(KEYS.shop,val('shop-name'));localStorage.setItem(KEYS.owner,val('owner-name'));document.getElementById('shop-caption').textContent=val('shop-name')||tr('overview');toast(tr('shopSaved'))};
@@ -298,11 +271,11 @@ document.getElementById('export-data').onclick=()=>{
 document.getElementById('import-trigger').onclick=()=>document.getElementById('import-file').click();
 document.getElementById('import-file').onchange=function(){
  const file=this.files&&this.files[0];if(!file)return;const reader=new FileReader();
- reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.deliveries)||!Array.isArray(d.sales)||!Array.isArray(d.payments))throw new Error('bad');if(!confirm(tr('confirmImport')))return;deliveries=d.deliveries;sales=d.sales;payments=d.payments;if(Array.isArray(d.materials))materials=d.materials;saveAll();renderFabrics();renderDashboard();renderRecords();renderRecentDeliveries();toast(tr('importDone'))}catch(e){toast(tr('invalidBackup'))}};
+ reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.deliveries)||!Array.isArray(d.payments))throw new Error('bad');if(!confirm(tr('confirmImport')))return;deliveries=d.deliveries;if(Array.isArray(d.sales))sales=d.sales;payments=d.payments;if(Array.isArray(d.materials))materials=d.materials;saveAll();renderFabrics();renderDashboard();renderRecords();renderRecentDeliveries();toast(tr('importDone'))}catch(e){toast(tr('invalidBackup'))}};
  reader.readAsText(file);this.value='';
 };
 function init(){
- const t=today();['d-date','s-date','p-date'].forEach(id=>document.getElementById(id).value=t);
+ const t=today();['d-date','p-date'].forEach(id=>document.getElementById(id).value=t);
  document.getElementById('shop-name').value=localStorage.getItem(KEYS.shop)||'';
  document.getElementById('owner-name').value=localStorage.getItem(KEYS.owner)||'';
  document.getElementById('shop-caption').textContent=localStorage.getItem(KEYS.shop)||(lang==='en'?'Your business at a glance':'የንግድዎ አጠቃላይ ሁኔታ');
