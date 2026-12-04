@@ -1,36 +1,17 @@
 {
   "name": "Fabric Shop Tracker",
-  "short_name": "FabricShop",
-  "description": "Track fabric deliveries, sales and profit for your shop",
+  "short_name": "Fabric Tracker",
+  "description": "Track fabric deliveries, payments and supplier balance for my fabric shop.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0F1923",
-  "theme_color": "#0F1923",
+  "background_color": "#f1f3ed",
+  "theme_color": "#f1f3ed",
+  "lang": "en",
   "icons": [
-    {
-      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAACZElEQVR42u3dwYnCQACG0enAc852aiUWkSJSRIqwAwVbCIQZvnf4zrLhf7C7JpPx2J5fqdpwEQSABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASANCmAsZ+KB4CMv/wrkCEAAICMv/xHsEEAAICMv/xvUMMAAAAZf/mLMAMBAAAZf/lWCEMBAAAZf/lmOIMBAAAZf/l2aMMBAAAZf/mBGAMCAAAZf/mRSEMCAAAZf/mheIMCAAAZf/lYFMMCAAAZf/lgLAMDAAAZf/loREMDAAAZf/lwXIMDAAAZf/l4dMMDAAAZf/kFGQYIgDfESABIAEgASABIAEgASABIAEgASABIAEgACAAJAAmABX+A43Nr/898vadthusDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgDTFXL9pCAAQAAAIAAAEAgAAAQAAAIAAAEAAAACAAABAAAAgAAAQAAAIAAAEAgAAAQAAAIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIABcBAEgASABIJX6AawJusPvl7eQAAAAAElFTkSuQmCC",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAACZElEQVR42u3dwYnCQACG0enAc852aiUWkSJSRIqwAwVbCIQZvnf4zrLhf7C7JpPx2J5fqdpwEQSABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASANCmAsZ+KB4CMv/wrkCEAAICMv/xHsEEAAICMv/xvUMMAAAAZf/mLMAMBAAAZf/lWCEMBAAAZf/lmOIMBAAAZf/l2aMMBAAAZf/mBGAMCAAAZf/mRSEMCAAAZf/mheIMCAAAZf/lYFMMCAAAZf/lgLAMDAAAZf/loREMDAAAZf/lwXIMDAAAZf/l4dMMDAAAZf/kFGQYIgDfESABIAEgASABIAEgASABIAEgASABIAEgACAAJAAmABX+A43Nr/898vadthusDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgDTFXL9pCAAQAAAIAAAEAgAAAQAAAIAAAEAAAACAAABAAAAgAAAQAAAIAAAEAgAAAQAAAIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIABcBAEgASABIJX6AawJusPvl7eQAAAAAElFTkSuQmCC",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ],
-  "categories": ["business", "finance"],
-  "lang": "en"
-}
-{
-  "returncode" : 0,
-  "stdout" : "Done\n",
-  "stderr" : ""
-}
-{
-  "returncode" : 0,
-  "stdout" : "Template written\n",
-  "stderr" : ""
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }
