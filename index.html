@@ -112,6 +112,11 @@ button,.btn,.navbtn,select{touch-action:manipulation}
 </style>
 </head>
 <body>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
+</script>
 <header>
  <div class="brand"><div class="logo">🧵</div><div><h1>Fabric Shop Tracker</h1><small id="shop-caption">Your business at a glance</small></div></div>
  <div class="header-actions"><button class="lang" id="lang-toggle" type="button">አማ</button></div>
