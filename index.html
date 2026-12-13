@@ -246,10 +246,10 @@ button,.btn,.navbtn,select{touch-action:manipulation}
  </div>
  <div class="card">
   <h3 data-i="backup">Backup & restore</h3>
-  <button class="btn primary full" id="export-data" data-i="exportBackup">Export backup (JSON)</button>
+  <button class="btn primary full" id="export-data" data-i="exportBackup">Export full backup (PDF)</button>
   <button class="btn secondary full" id="import-trigger" style="margin-top:9px" data-i="importBackup">Import backup (JSON)</button>
   <input type="file" id="import-file" accept="application/json,.json" hidden>
-  <p class="hint" data-i="backupNote">Export a backup regularly and keep it somewhere safe. Import replaces the current records, so make a backup first.</p>
+  <p class="hint" data-i="backupNote">Export a readable PDF copy of all records. PDF files are for viewing and printing; use Import backup (JSON) only for restoring an older JSON backup.</p>
  </div>
  <div class="card">
   <h3 data-i="storageInfo">Data protection</h3>
@@ -283,6 +283,8 @@ const T={
 en:{themeTitle:'Choose your app theme',themeLabel:'App colour theme',themeNote:'Choose a colour style. Your choice is saved on this device.',dashboard:'Dashboard',overview:'Your business overview',delivered:'Total deliveries',owed:'Owed to supplier',sales:'Sales revenue',profit:'Sales profit',financialSummary:'Financial summary',deliveredValue:'Delivered value',paid:'Payments made',remaining:'Remaining balance',salesCost:'Sales cost',quickActions:'Quick actions',newDelivery:'+ New delivery',manageFabrics:'Manage fabrics',fabrics:'Fabrics & prices',fabricHint:'Manage your fabric names and current prices here.',addFabric:'Add a fabric',fabricName:'Fabric name',unitPrice:'Price per unit (Birr)',saveFabric:'Save fabric',cancel:'Cancel',fabricNote:'Changing a fabric price affects new deliveries only. Previous delivery records keep the price originally recorded.',savedFabrics:'Saved fabrics',searchFabrics:'Search fabrics',newDeliveryTitle:'Record delivery',deliverySubtitle:'Record fabric received from your supplier.',date:'Date',unit:'Unit',selectFabric:'Select saved fabric',chooseFabric:'Choose a fabric',deliveryPriceNote:'The saved fabric price is filled automatically. To change a price, use the Fabrics section.',fabricItemName:'Delivery / item name',rolls:'Number of rolls',perRoll:'Quantity per roll',costPrice:'Cost price per unit (Birr)',totalQuantity:'Total quantity',totalCost:'Total cost',notes:'Notes (optional)',saveDelivery:'Save delivery',recentDeliveries:'Recent deliveries',recordSale:'Record a sale',saleSubtitle:'Track revenue and profit.',quantity:'Quantity',costPerUnit:'Cost per unit (Birr)',sellingPrice:'Selling price per unit (Birr)',revenue:'Revenue',customer:'Customer (optional)',saveSale:'Save sale',payments:'Payments',paymentSubtitle:'Record payments to your supplier.',method:'Payment method',amount:'Amount (Birr)',savePayment:'Save payment',records:'Records',recordsSubtitle:'Review recent business activity.',deliveries:'Deliveries',allRecords:'All records',settings:'Settings & backup',settingsSubtitle:'Protect your business information.',shopDetails:'Shop details',shopName:'Shop name',ownerName:'Owner name',saveDetails:'Save details',backup:'Backup & restore',exportBackup:'Export backup (JSON)',importBackup:'Import backup (JSON)',backupNote:'Export a backup regularly and keep it somewhere safe. Import replaces the current records, so make a backup first.',storageInfo:'Data protection',storageNote:'This app stores data in this browser on this device. Export a backup before changing devices, clearing browser data, or replacing the app.',deliveryCount:'Delivery records',salesCount:'Sales records',paymentCount:'Payment records',edit:'Edit',delete:'Delete',emptyFabrics:'No fabrics found. Add your first fabric above.',emptyRecords:'No records yet.',confirmDelete:'Delete this fabric? Past delivery records will remain unchanged.',duplicate:'A fabric with this name already exists.',validFabric:'Enter a fabric name and a valid price.',saved:'Saved successfully.',deleted:'Deleted.',selectFabricFirst:'Please select a saved fabric.',validDelivery:'Enter the fabric name, rolls, quantity per roll and price.',validSale:'Enter valid quantity, cost and selling price.',validPayment:'Enter a valid payment amount.',confirmImport:'Import this backup? It will replace the records currently stored in this browser.',invalidBackup:'This backup file is not valid.',backupDone:'Backup exported.',importDone:'Backup imported.',shopSaved:'Shop details saved.',choose:'Choose',delivery:'Delivery',settingsTab:'Settings',sale:'Sale',payment:'Payment'},
 am:{themeTitle:'የመተግበሪያውን ቀለም ይምረጡ',themeLabel:'የመተግበሪያ ቀለም',themeNote:'የሚወዱትን ቀለም ይምረጡ። ምርጫዎ በዚህ መሳሪያ ይቀመጣል።',dashboard:'ዳሽቦርድ',overview:'የንግድዎ አጠቃላይ ሁኔታ',delivered:'ጠቅላላ የተቀበሉት ጨርቅ',owed:'ለአቅራቢ የሚቀር ዕዳ',sales:'የሽያጭ ገቢ',profit:'የሽያጭ ትርፍ',financialSummary:'የገንዘብ ማጠቃለያ',deliveredValue:'የተቀበሉት ዋጋ',paid:'የተከፈለ ገንዘብ',remaining:'ቀሪ ሂሳብ',salesCost:'የሽያጭ ወጪ',quickActions:'ፈጣን አገልግሎቶች',newDelivery:'+ አዲስ ጭነት',manageFabrics:'ጨርቆችን አስተዳድር',fabrics:'ጨርቆች እና ዋጋዎች',fabricHint:'የጨርቅ ስሞችንና የአሁኑን ዋጋ እዚህ ያስተዳድሩ።',addFabric:'ጨርቅ ጨምር',fabricName:'የጨርቅ ስም',unitPrice:'የአንድ መለኪያ ዋጋ (ብር)',saveFabric:'ጨርቁን አስቀምጥ',cancel:'ሰርዝ',fabricNote:'የጨርቅ ዋጋ ሲቀየር አዲስ ጭነቶችን ብቻ ይነካል። የቀድሞ ጭነቶች ዋጋ አይቀየርም።',savedFabrics:'የተመዘገቡ ጨርቆች',searchFabrics:'ጨርቅ ፈልግ',newDeliveryTitle:'ጭነት መመዝገብ',deliverySubtitle:'ከአቅራቢ የተቀበሉትን ጨርቅ ይመዝግቡ።',date:'ቀን',unit:'መለኪያ',selectFabric:'የተመዘገበ ጨርቅ ይምረጡ',chooseFabric:'ጨርቅ ይምረጡ',deliveryPriceNote:'የተመዘገበው ዋጋ በራስ-ሰር ይሞላል። ዋጋ ለመቀየር ወደ ጨርቆች ክፍል ይሂዱ።',fabricItemName:'የጭነት / ዕቃ ስም',rolls:'የጥቅል ብዛት',perRoll:'በአንድ ጥቅል ያለ መጠን',costPrice:'የአንድ መለኪያ ዋጋ (ብር)',totalQuantity:'ጠቅላላ መጠን',totalCost:'ጠቅላላ ወጪ',notes:'ማስታወሻ (አማራጭ)',saveDelivery:'ጭነት አስቀምጥ',recentDeliveries:'የቅርብ ጭነቶች',recordSale:'ሽያጭ መመዝገብ',saleSubtitle:'ገቢና ትርፍ ይከታተሉ።',quantity:'መጠን',costPerUnit:'የአንድ መለኪያ ወጪ (ብር)',sellingPrice:'የሽያጭ ዋጋ በመለኪያ (ብር)',revenue:'ገቢ',customer:'ደንበኛ (አማራጭ)',saveSale:'ሽያጭ አስቀምጥ',payments:'ክፍያዎች',paymentSubtitle:'ለአቅራቢዎ የሚፈጽሙትን ክፍያ ይመዝግቡ።',method:'የክፍያ ዘዴ',amount:'መጠን (ብር)',savePayment:'ክፍያ አስቀምጥ',records:'መዝገቦች',recordsSubtitle:'የቅርብ ጊዜ የንግድ እንቅስቃሴዎችን ይመልከቱ።',deliveries:'ጭነቶች',allRecords:'ሁሉም መዝገቦች',settings:'ቅንብሮች እና ባክአፕ',settingsSubtitle:'የንግድዎን መረጃ ይጠብቁ።',shopDetails:'የሱቅ መረጃ',shopName:'የሱቅ ስም',ownerName:'የባለቤት ስም',saveDetails:'መረጃ አስቀምጥ',backup:'ባክአፕ እና መመለስ',exportBackup:'ባክአፕ አውጣ (JSON)',importBackup:'ባክአፕ አስገባ (JSON)',backupNote:'ባክአፕን በየጊዜው አውጥተው በደህና ያስቀምጡ። ኢምፖርት አሁን ያሉትን መዝገቦች ይተካል።',storageInfo:'የመረጃ ጥበቃ',storageNote:'መተግበሪያው መረጃን በዚህ መሳሪያ አሳሽ ውስጥ ያስቀምጣል። መሳሪያ ከመቀየር፣ የአሳሽ መረጃ ከማጥፋት ወይም መተግበሪያውን ከመተካት በፊት ባክአፕ ያውጡ።',deliveryCount:'የጭነት መዝገቦች',salesCount:'የሽያጭ መዝገቦች',paymentCount:'የክፍያ መዝገቦች',edit:'አስተካክል',delete:'ሰርዝ',emptyFabrics:'ጨርቅ አልተገኘም። ከላይ ያክሉ።',emptyRecords:'ገና መዝገብ የለም።',confirmDelete:'ይህን ጨርቅ ይሰርዙ? የቀድሞ ጭነቶች አይቀየሩም።',duplicate:'ይህ የጨርቅ ስም አስቀድሞ አለ።',validFabric:'የጨርቅ ስምና ትክክለኛ ዋጋ ያስገቡ።',saved:'በትክክል ተቀምጧል።',deleted:'ተሰርዟል።',selectFabricFirst:'እባክዎ የተመዘገበ ጨርቅ ይምረጡ።',validDelivery:'የጨርቅ ስም፣ ጥቅል፣ መጠንና ዋጋ ያስገቡ።',validSale:'ትክክለኛ መጠን፣ ወጪና የሽያጭ ዋጋ ያስገቡ።',validPayment:'ትክክለኛ የክፍያ መጠን ያስገቡ።',confirmImport:'ይህን ባክአፕ ያስገቡ? በዚህ አሳሽ ያሉትን መዝገቦች ይተካል።',invalidBackup:'የባክአፕ ፋይሉ ትክክል አይደለም።',backupDone:'ባክአፕ ወጥቷል።',importDone:'ባክአፕ ገብቷል።',shopSaved:'የሱቅ መረጃ ተቀምጧል።',choose:'ይምረጡ',delivery:'ጭነት',settingsTab:'ቅንብሮች',sale:'ሽያጭ',payment:'ክፍያ'}
 };
+T.en.exportBackup='Export full backup (PDF)';T.en.backupNote='Export a readable PDF copy of all records. PDF files are for viewing and printing; use Import backup (JSON) only for restoring an older JSON backup.';
+T.am.exportBackup='ሙሉ ባክአፕ PDF አውጣ';T.am.backupNote='የሁሉንም መዝገቦች በPDF ያውጡ። PDF ለማየትና ለማተም ነው፤ የቀድሞ JSON ባክአፕን ለመመለስ Import backup (JSON) ይጠቀሙ።';
 T.en.monthlyReport='Monthly PDF report';T.en.reportMonth='Choose month';T.en.generateReport='Generate monthly PDF';T.en.reportHint='Choose a month, then use the print window to save or print your PDF. The report includes the opening and closing outstanding balance.';
 T.am.monthlyReport='ወርሃዊ የPDF ሪፖርት';T.am.reportMonth='ወር ይምረጡ';T.am.generateReport='ወርሃዊ PDF ፍጠር';T.am.reportHint='ወር ይምረጡ፣ ከዚያ በሚከፈተው የህትመት መስኮት PDF ያስቀምጡ ወይም ያትሙ። ሪፖርቱ የመክፈቻና የመዝጊያ ቀሪ ሂሳብን ያካትታል።';
 let lang=localStorage.getItem(KEYS.lang)||'en';
@@ -305,6 +307,16 @@ function money(n){return 'Birr '+(Number(n)||0).toLocaleString('en-US',{minimumF
 function num(id){return Number(document.getElementById(id).value)||0}
 function val(id){return document.getElementById(id).value.trim()}
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const ENTRY_DATE_KEY='fs_entry_date';
+function selectedEntryDate(){return localStorage.getItem(ENTRY_DATE_KEY)||today()}
+function setSelectedEntryDate(date){
+ const chosen=date||today();localStorage.setItem(ENTRY_DATE_KEY,chosen);
+ ['d-date','p-date'].forEach(id=>{const el=document.getElementById(id);if(el&&el.value!==chosen)el.value=chosen});
+}
+function initEntryDate(){
+ const chosen=localStorage.getItem(ENTRY_DATE_KEY)||today();
+ ['d-date','p-date'].forEach(id=>{const el=document.getElementById(id);el.value=chosen;el.addEventListener('change',()=>setSelectedEntryDate(el.value))});
+}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2600)}
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function applyLanguage(){
@@ -367,21 +379,23 @@ document.getElementById('add-delivery').onclick=()=>{
  if(!item||rolls<=0||per<=0||price<=0){toast(tr('validDelivery'));return}
  const qty=rolls*per,totalCost=qty*price;
  const old=editIndex!==''?deliveries[Number(editIndex)]:null;
- const record={...(old||{}),id:old?.id||Date.now(),date:val('d-date')||today(),item,unit,rolls,per,price,qty,totalCost,material:mat?.name||old?.material||item,notes:val('d-notes')};
+ const record={...(old||{}),id:old?.id||Date.now(),date:val('d-date')||selectedEntryDate(),item,unit,rolls,per,price,qty,totalCost,material:mat?.name||old?.material||item,notes:val('d-notes')};
+ setSelectedEntryDate(record.date);
  if(editIndex!=='')deliveries[Number(editIndex)]=record;else deliveries.unshift(record);
  saveAll();resetDeliveryForm();renderDashboard();renderRecentDeliveries();renderRecords();toast(tr('saved'));
 };
-function resetDeliveryForm(){document.getElementById('d-edit-index').value='';['d-item','d-rolls','d-per','d-notes','d-price'].forEach(id=>document.getElementById(id).value='');document.getElementById('d-fabric').value='';document.getElementById('d-date').value=today();document.getElementById('add-delivery').textContent=tr('saveDelivery');document.getElementById('cancel-delivery-edit').style.display='none';updateDeliveryCalc()}
-function editDelivery(index){const d=deliveries[index];if(!d)return;document.getElementById('d-edit-index').value=String(index);document.getElementById('d-date').value=d.date||today();document.getElementById('d-unit').value=d.unit||'meter';document.getElementById('d-item').value=d.item||d.material||'';document.getElementById('d-rolls').value=d.rolls??1;document.getElementById('d-per').value=d.per??d.qty??0;document.getElementById('d-price').value=d.price??0;document.getElementById('d-notes').value=d.notes||'';const m=materials.find(x=>x.name===(d.material||d.item));document.getElementById('d-fabric').value=m?String(m.id):'';document.getElementById('add-delivery').textContent=lang==='en'?'Update delivery':'ጭነት አዘምን';document.getElementById('cancel-delivery-edit').style.display='block';showPage('delivery')}
+function resetDeliveryForm(){document.getElementById('d-edit-index').value='';['d-item','d-rolls','d-per','d-notes','d-price'].forEach(id=>document.getElementById(id).value='');document.getElementById('d-fabric').value='';document.getElementById('d-date').value=selectedEntryDate();document.getElementById('add-delivery').textContent=tr('saveDelivery');document.getElementById('cancel-delivery-edit').style.display='none';updateDeliveryCalc()}
+function editDelivery(index){const d=deliveries[index];if(!d)return;document.getElementById('d-edit-index').value=String(index);setSelectedEntryDate(d.date||today());document.getElementById('d-unit').value=d.unit||'meter';document.getElementById('d-item').value=d.item||d.material||'';document.getElementById('d-rolls').value=d.rolls??1;document.getElementById('d-per').value=d.per??d.qty??0;document.getElementById('d-price').value=d.price??0;document.getElementById('d-notes').value=d.notes||'';const m=materials.find(x=>x.name===(d.material||d.item));document.getElementById('d-fabric').value=m?String(m.id):'';document.getElementById('add-delivery').textContent=lang==='en'?'Update delivery':'ጭነት አዘምን';document.getElementById('cancel-delivery-edit').style.display='block';showPage('delivery')}
 document.getElementById('cancel-delivery-edit').onclick=resetDeliveryForm;
 document.getElementById('add-payment').onclick=()=>{
  const amount=num('p-amount'),editIndex=document.getElementById('p-edit-index').value;if(amount<=0){toast(tr('validPayment'));return}
- const old=editIndex!==''?payments[Number(editIndex)]:null;const record={...(old||{}),id:old?.id||Date.now(),date:val('p-date')||today(),amount,method:document.getElementById('p-method').value,notes:val('p-notes')};
+ const old=editIndex!==''?payments[Number(editIndex)]:null;const record={...(old||{}),id:old?.id||Date.now(),date:val('p-date')||selectedEntryDate(),amount,method:document.getElementById('p-method').value,notes:val('p-notes')};
+ setSelectedEntryDate(record.date);
  if(editIndex!=='')payments[Number(editIndex)]=record;else payments.unshift(record);
  saveAll();resetPaymentForm();renderDashboard();renderRecords();toast(tr('saved'))
 };
-function resetPaymentForm(){document.getElementById('p-edit-index').value='';document.getElementById('p-date').value=today();document.getElementById('p-amount').value='';document.getElementById('p-notes').value='';document.getElementById('add-payment').textContent=tr('savePayment');document.getElementById('cancel-payment-edit').style.display='none'}
-function editPayment(index){const p=payments[index];if(!p)return;document.getElementById('p-edit-index').value=String(index);document.getElementById('p-date').value=p.date||today();document.getElementById('p-amount').value=p.amount??0;document.getElementById('p-method').value=p.method||'Cash';document.getElementById('p-notes').value=p.notes||'';document.getElementById('add-payment').textContent=lang==='en'?'Update payment':'ክፍያ አዘምን';document.getElementById('cancel-payment-edit').style.display='block';showPage('payments')}
+function resetPaymentForm(){document.getElementById('p-edit-index').value='';document.getElementById('p-date').value=selectedEntryDate();document.getElementById('p-amount').value='';document.getElementById('p-notes').value='';document.getElementById('add-payment').textContent=tr('savePayment');document.getElementById('cancel-payment-edit').style.display='none'}
+function editPayment(index){const p=payments[index];if(!p)return;document.getElementById('p-edit-index').value=String(index);setSelectedEntryDate(p.date||today());document.getElementById('p-amount').value=p.amount??0;document.getElementById('p-method').value=p.method||'Cash';document.getElementById('p-notes').value=p.notes||'';document.getElementById('add-payment').textContent=lang==='en'?'Update payment':'ክፍያ አዘምን';document.getElementById('cancel-payment-edit').style.display='block';showPage('payments')}
 document.getElementById('cancel-payment-edit').onclick=resetPaymentForm;
 function renderDashboard(){
  const delivered=deliveries.reduce((s,d)=>s+(Number(d.totalCost)||0),0),paid=payments.reduce((s,p)=>s+(Number(p.amount)||0),0),owed=delivered-paid;
@@ -414,10 +428,26 @@ document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>s
 document.getElementById('lang-toggle').onclick=()=>{lang=lang==='en'?'am':'en';localStorage.setItem(KEYS.lang,lang);applyLanguage()};
 document.getElementById('theme-select').onchange=e=>applyTheme(e.target.value);
 document.getElementById('save-shop').onclick=()=>{localStorage.setItem(KEYS.shop,val('shop-name'));localStorage.setItem(KEYS.owner,val('owner-name'));document.getElementById('shop-caption').textContent=val('shop-name')||tr('overview');toast(tr('shopSaved'))};
+function printableTable(title,items){
+ const list=Array.isArray(items)?items:[];
+ if(!list.length)return '<h2>'+safe(title)+'</h2><p>—</p>';
+ const keys=[...new Set(list.flatMap(x=>Object.keys(x||{})))];
+ return '<h2>'+safe(title)+' ('+list.length+')</h2><table><thead><tr>'+keys.map(k=>'<th>'+safe(k)+'</th>').join('')+'</tr></thead><tbody>'+
+ list.map(item=>'<tr>'+keys.map(k=>{const v=item?.[k];return '<td>'+safe(v&&typeof v==='object'?JSON.stringify(v):String(v??''))+'</td>'}).join('')+'</tr>').join('')+'</tbody></table>';
+}
 document.getElementById('export-data').onclick=()=>{
- const data={version:2,exportDate:new Date().toISOString(),deliveries,sales,payments,materials};
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='fabric-shop-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast(tr('backupDone'))
+ const report=document.getElementById('monthly-report-print');
+ const shop=localStorage.getItem(KEYS.shop)||'Fabric Shop Tracker';
+ const owner=localStorage.getItem(KEYS.owner)||'';
+ const data={version:2,exportDate:new Date().toLocaleString(),deliveries,sales,payments,materials};
+ report.innerHTML='<h1>'+safe(shop)+'</h1><div class="report-meta">'+(owner?safe(owner)+' · ':'')+'Full data backup · '+safe(data.exportDate)+'</div>'+
+ '<div class="report-summary"><div class="report-box"><span>Deliveries</span><strong>'+deliveries.length+'</strong></div><div class="report-box"><span>Sales</span><strong>'+sales.length+'</strong></div><div class="report-box"><span>Payments</span><strong>'+payments.length+'</strong></div><div class="report-box"><span>Saved fabrics</span><strong>'+materials.length+'</strong></div></div>'+
+ printableTable('Delivery records',deliveries)+printableTable('Sales records',sales)+printableTable('Payment records',payments)+printableTable('Saved fabrics and prices',materials)+
+ '<div class="report-footer">Readable PDF snapshot of the data stored in this browser. Keep your original app data safe. This PDF cannot be imported by the app.</div>';
+ report.setAttribute('aria-hidden','false');
+ const oldTitle=document.title;document.title='fabric-shop-full-backup-'+today();
+ window.print();document.title=oldTitle;
+ report.setAttribute('aria-hidden','true');
 };
 document.getElementById('report-month').value=today().slice(0,7);
 function generateMonthlyReport(){
@@ -470,7 +500,7 @@ document.getElementById('import-file').onchange=function(){
 };
 function init(){
  applyTheme(localStorage.getItem('fs_theme')||'burgundy');
- const t=today();['d-date','p-date'].forEach(id=>document.getElementById(id).value=t);
+ initEntryDate();
  document.getElementById('shop-name').value=localStorage.getItem(KEYS.shop)||'';
  document.getElementById('owner-name').value=localStorage.getItem(KEYS.owner)||'';
  document.getElementById('shop-caption').textContent=localStorage.getItem(KEYS.shop)||(lang==='en'?'Your business at a glance':'የንግድዎ አጠቃላይ ሁኔታ');
