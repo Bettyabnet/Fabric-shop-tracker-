@@ -109,6 +109,26 @@ button,.btn,.navbtn,select{touch-action:manipulation}
   .bottom-nav{position:sticky;bottom:0}
 }
 
+
+@media print{
+ @page{size:A4;margin:14mm}
+ body{max-width:none!important;background:#fff!important;color:#111!important;padding:0!important;font-family:Arial,sans-serif!important}
+ body>*:not(#monthly-report-print){display:none!important}
+ #monthly-report-print{display:block!important;color:#111!important;background:#fff!important;font-size:11pt;line-height:1.4}
+ #monthly-report-print h1{font-size:20pt;margin:0 0 4mm}
+ #monthly-report-print h2{font-size:13pt;margin:6mm 0 2mm}
+ #monthly-report-print .report-meta{color:#444;margin-bottom:6mm}
+ #monthly-report-print .report-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:5mm 0}
+ #monthly-report-print .report-box{border:1px solid #bbb;padding:10px;border-radius:6px;break-inside:avoid}
+ #monthly-report-print .report-box span{display:block;color:#555;font-size:9pt}
+ #monthly-report-print .report-box strong{display:block;font-size:14pt;margin-top:3px}
+ #monthly-report-print table{width:100%;border-collapse:collapse;margin-top:4mm;font-size:9.5pt}
+ #monthly-report-print th,#monthly-report-print td{border:1px solid #ccc;padding:7px;text-align:left}
+ #monthly-report-print th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #monthly-report-print .amount{text-align:right;white-space:nowrap}
+ #monthly-report-print .report-footer{margin-top:8mm;padding-top:3mm;border-top:1px solid #bbb;color:#555;font-size:9pt}
+}
+@media screen{#monthly-report-print{display:none}}
 </style>
 </head>
 <body>
@@ -219,6 +239,12 @@ button,.btn,.navbtn,select{touch-action:manipulation}
   <button class="btn primary full" id="save-shop" data-i="saveDetails">Save details</button>
  </div>
  <div class="card">
+  <h3 data-i="monthlyReport">Monthly PDF report</h3>
+  <div class="field"><label data-i="reportMonth">Choose month</label><input type="month" id="report-month"></div>
+  <button class="btn primary full" id="generate-monthly-report" data-i="generateReport">Generate monthly PDF</button>
+  <p class="hint" data-i="reportHint">Choose a month, then use the print window to save or print your PDF. The report includes the opening and closing outstanding balance.</p>
+ </div>
+ <div class="card">
   <h3 data-i="backup">Backup & restore</h3>
   <button class="btn primary full" id="export-data" data-i="exportBackup">Export backup (JSON)</button>
   <button class="btn secondary full" id="import-trigger" style="margin-top:9px" data-i="importBackup">Import backup (JSON)</button>
@@ -243,6 +269,8 @@ button,.btn,.navbtn,select{touch-action:manipulation}
 </nav>
 <div class="detail-backdrop" id="record-detail" role="dialog" aria-modal="true" aria-label="Record details"><div class="detail-sheet"><div class="row"><h3 id="detail-title">Record details</h3><button class="btn secondary small" id="close-detail" type="button">✕</button></div><div id="detail-content"></div><button class="btn primary full" id="detail-close-bottom" style="margin-top:14px" type="button">Close</button></div></div>
 <div class="toast" id="toast"></div>
+<div id="monthly-report-print" aria-hidden="true"></div>
+
 
 <script>
 (function(){
@@ -255,6 +283,8 @@ const T={
 en:{themeTitle:'Choose your app theme',themeLabel:'App colour theme',themeNote:'Choose a colour style. Your choice is saved on this device.',dashboard:'Dashboard',overview:'Your business overview',delivered:'Total deliveries',owed:'Owed to supplier',sales:'Sales revenue',profit:'Sales profit',financialSummary:'Financial summary',deliveredValue:'Delivered value',paid:'Payments made',remaining:'Remaining balance',salesCost:'Sales cost',quickActions:'Quick actions',newDelivery:'+ New delivery',manageFabrics:'Manage fabrics',fabrics:'Fabrics & prices',fabricHint:'Manage your fabric names and current prices here.',addFabric:'Add a fabric',fabricName:'Fabric name',unitPrice:'Price per unit (Birr)',saveFabric:'Save fabric',cancel:'Cancel',fabricNote:'Changing a fabric price affects new deliveries only. Previous delivery records keep the price originally recorded.',savedFabrics:'Saved fabrics',searchFabrics:'Search fabrics',newDeliveryTitle:'Record delivery',deliverySubtitle:'Record fabric received from your supplier.',date:'Date',unit:'Unit',selectFabric:'Select saved fabric',chooseFabric:'Choose a fabric',deliveryPriceNote:'The saved fabric price is filled automatically. To change a price, use the Fabrics section.',fabricItemName:'Delivery / item name',rolls:'Number of rolls',perRoll:'Quantity per roll',costPrice:'Cost price per unit (Birr)',totalQuantity:'Total quantity',totalCost:'Total cost',notes:'Notes (optional)',saveDelivery:'Save delivery',recentDeliveries:'Recent deliveries',recordSale:'Record a sale',saleSubtitle:'Track revenue and profit.',quantity:'Quantity',costPerUnit:'Cost per unit (Birr)',sellingPrice:'Selling price per unit (Birr)',revenue:'Revenue',customer:'Customer (optional)',saveSale:'Save sale',payments:'Payments',paymentSubtitle:'Record payments to your supplier.',method:'Payment method',amount:'Amount (Birr)',savePayment:'Save payment',records:'Records',recordsSubtitle:'Review recent business activity.',deliveries:'Deliveries',allRecords:'All records',settings:'Settings & backup',settingsSubtitle:'Protect your business information.',shopDetails:'Shop details',shopName:'Shop name',ownerName:'Owner name',saveDetails:'Save details',backup:'Backup & restore',exportBackup:'Export backup (JSON)',importBackup:'Import backup (JSON)',backupNote:'Export a backup regularly and keep it somewhere safe. Import replaces the current records, so make a backup first.',storageInfo:'Data protection',storageNote:'This app stores data in this browser on this device. Export a backup before changing devices, clearing browser data, or replacing the app.',deliveryCount:'Delivery records',salesCount:'Sales records',paymentCount:'Payment records',edit:'Edit',delete:'Delete',emptyFabrics:'No fabrics found. Add your first fabric above.',emptyRecords:'No records yet.',confirmDelete:'Delete this fabric? Past delivery records will remain unchanged.',duplicate:'A fabric with this name already exists.',validFabric:'Enter a fabric name and a valid price.',saved:'Saved successfully.',deleted:'Deleted.',selectFabricFirst:'Please select a saved fabric.',validDelivery:'Enter the fabric name, rolls, quantity per roll and price.',validSale:'Enter valid quantity, cost and selling price.',validPayment:'Enter a valid payment amount.',confirmImport:'Import this backup? It will replace the records currently stored in this browser.',invalidBackup:'This backup file is not valid.',backupDone:'Backup exported.',importDone:'Backup imported.',shopSaved:'Shop details saved.',choose:'Choose',delivery:'Delivery',settingsTab:'Settings',sale:'Sale',payment:'Payment'},
 am:{themeTitle:'የመተግበሪያውን ቀለም ይምረጡ',themeLabel:'የመተግበሪያ ቀለም',themeNote:'የሚወዱትን ቀለም ይምረጡ። ምርጫዎ በዚህ መሳሪያ ይቀመጣል።',dashboard:'ዳሽቦርድ',overview:'የንግድዎ አጠቃላይ ሁኔታ',delivered:'ጠቅላላ የተቀበሉት ጨርቅ',owed:'ለአቅራቢ የሚቀር ዕዳ',sales:'የሽያጭ ገቢ',profit:'የሽያጭ ትርፍ',financialSummary:'የገንዘብ ማጠቃለያ',deliveredValue:'የተቀበሉት ዋጋ',paid:'የተከፈለ ገንዘብ',remaining:'ቀሪ ሂሳብ',salesCost:'የሽያጭ ወጪ',quickActions:'ፈጣን አገልግሎቶች',newDelivery:'+ አዲስ ጭነት',manageFabrics:'ጨርቆችን አስተዳድር',fabrics:'ጨርቆች እና ዋጋዎች',fabricHint:'የጨርቅ ስሞችንና የአሁኑን ዋጋ እዚህ ያስተዳድሩ።',addFabric:'ጨርቅ ጨምር',fabricName:'የጨርቅ ስም',unitPrice:'የአንድ መለኪያ ዋጋ (ብር)',saveFabric:'ጨርቁን አስቀምጥ',cancel:'ሰርዝ',fabricNote:'የጨርቅ ዋጋ ሲቀየር አዲስ ጭነቶችን ብቻ ይነካል። የቀድሞ ጭነቶች ዋጋ አይቀየርም።',savedFabrics:'የተመዘገቡ ጨርቆች',searchFabrics:'ጨርቅ ፈልግ',newDeliveryTitle:'ጭነት መመዝገብ',deliverySubtitle:'ከአቅራቢ የተቀበሉትን ጨርቅ ይመዝግቡ።',date:'ቀን',unit:'መለኪያ',selectFabric:'የተመዘገበ ጨርቅ ይምረጡ',chooseFabric:'ጨርቅ ይምረጡ',deliveryPriceNote:'የተመዘገበው ዋጋ በራስ-ሰር ይሞላል። ዋጋ ለመቀየር ወደ ጨርቆች ክፍል ይሂዱ።',fabricItemName:'የጭነት / ዕቃ ስም',rolls:'የጥቅል ብዛት',perRoll:'በአንድ ጥቅል ያለ መጠን',costPrice:'የአንድ መለኪያ ዋጋ (ብር)',totalQuantity:'ጠቅላላ መጠን',totalCost:'ጠቅላላ ወጪ',notes:'ማስታወሻ (አማራጭ)',saveDelivery:'ጭነት አስቀምጥ',recentDeliveries:'የቅርብ ጭነቶች',recordSale:'ሽያጭ መመዝገብ',saleSubtitle:'ገቢና ትርፍ ይከታተሉ።',quantity:'መጠን',costPerUnit:'የአንድ መለኪያ ወጪ (ብር)',sellingPrice:'የሽያጭ ዋጋ በመለኪያ (ብር)',revenue:'ገቢ',customer:'ደንበኛ (አማራጭ)',saveSale:'ሽያጭ አስቀምጥ',payments:'ክፍያዎች',paymentSubtitle:'ለአቅራቢዎ የሚፈጽሙትን ክፍያ ይመዝግቡ።',method:'የክፍያ ዘዴ',amount:'መጠን (ብር)',savePayment:'ክፍያ አስቀምጥ',records:'መዝገቦች',recordsSubtitle:'የቅርብ ጊዜ የንግድ እንቅስቃሴዎችን ይመልከቱ።',deliveries:'ጭነቶች',allRecords:'ሁሉም መዝገቦች',settings:'ቅንብሮች እና ባክአፕ',settingsSubtitle:'የንግድዎን መረጃ ይጠብቁ።',shopDetails:'የሱቅ መረጃ',shopName:'የሱቅ ስም',ownerName:'የባለቤት ስም',saveDetails:'መረጃ አስቀምጥ',backup:'ባክአፕ እና መመለስ',exportBackup:'ባክአፕ አውጣ (JSON)',importBackup:'ባክአፕ አስገባ (JSON)',backupNote:'ባክአፕን በየጊዜው አውጥተው በደህና ያስቀምጡ። ኢምፖርት አሁን ያሉትን መዝገቦች ይተካል።',storageInfo:'የመረጃ ጥበቃ',storageNote:'መተግበሪያው መረጃን በዚህ መሳሪያ አሳሽ ውስጥ ያስቀምጣል። መሳሪያ ከመቀየር፣ የአሳሽ መረጃ ከማጥፋት ወይም መተግበሪያውን ከመተካት በፊት ባክአፕ ያውጡ።',deliveryCount:'የጭነት መዝገቦች',salesCount:'የሽያጭ መዝገቦች',paymentCount:'የክፍያ መዝገቦች',edit:'አስተካክል',delete:'ሰርዝ',emptyFabrics:'ጨርቅ አልተገኘም። ከላይ ያክሉ።',emptyRecords:'ገና መዝገብ የለም።',confirmDelete:'ይህን ጨርቅ ይሰርዙ? የቀድሞ ጭነቶች አይቀየሩም።',duplicate:'ይህ የጨርቅ ስም አስቀድሞ አለ።',validFabric:'የጨርቅ ስምና ትክክለኛ ዋጋ ያስገቡ።',saved:'በትክክል ተቀምጧል።',deleted:'ተሰርዟል።',selectFabricFirst:'እባክዎ የተመዘገበ ጨርቅ ይምረጡ።',validDelivery:'የጨርቅ ስም፣ ጥቅል፣ መጠንና ዋጋ ያስገቡ።',validSale:'ትክክለኛ መጠን፣ ወጪና የሽያጭ ዋጋ ያስገቡ።',validPayment:'ትክክለኛ የክፍያ መጠን ያስገቡ።',confirmImport:'ይህን ባክአፕ ያስገቡ? በዚህ አሳሽ ያሉትን መዝገቦች ይተካል።',invalidBackup:'የባክአፕ ፋይሉ ትክክል አይደለም።',backupDone:'ባክአፕ ወጥቷል።',importDone:'ባክአፕ ገብቷል።',shopSaved:'የሱቅ መረጃ ተቀምጧል።',choose:'ይምረጡ',delivery:'ጭነት',settingsTab:'ቅንብሮች',sale:'ሽያጭ',payment:'ክፍያ'}
 };
+T.en.monthlyReport='Monthly PDF report';T.en.reportMonth='Choose month';T.en.generateReport='Generate monthly PDF';T.en.reportHint='Choose a month, then use the print window to save or print your PDF. The report includes the opening and closing outstanding balance.';
+T.am.monthlyReport='ወርሃዊ የPDF ሪፖርት';T.am.reportMonth='ወር ይምረጡ';T.am.generateReport='ወርሃዊ PDF ፍጠር';T.am.reportHint='ወር ይምረጡ፣ ከዚያ በሚከፈተው የህትመት መስኮት PDF ያስቀምጡ ወይም ያትሙ። ሪፖርቱ የመክፈቻና የመዝጊያ ቀሪ ሂሳብን ያካትታል።';
 let lang=localStorage.getItem(KEYS.lang)||'en';
 const THEMES=['burgundy','honey','teal','emerald','rose','charcoal'];
 function applyTheme(name){const theme=THEMES.includes(name)?name:'burgundy';document.body.dataset.theme=theme;const picker=document.getElementById('theme-select');if(picker)picker.value=theme;localStorage.setItem('fs_theme',theme)}
@@ -389,6 +419,49 @@ document.getElementById('export-data').onclick=()=>{
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='fabric-shop-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast(tr('backupDone'))
 };
+document.getElementById('report-month').value=today().slice(0,7);
+function generateMonthlyReport(){
+ const month=document.getElementById('report-month').value;
+ if(!month){toast(lang==='en'?'Please choose a month.':'እባክዎ ወር ይምረጡ።');return}
+ const start=month+'-01';
+ const [year,monthNum]=month.split('-').map(Number);
+ const nextMonth=new Date(year,monthNum,1);
+ const end=nextMonth.getFullYear()+'-'+String(nextMonth.getMonth()+1).padStart(2,'0')+'-'+String(nextMonth.getDate()).padStart(2,'0');
+ const inMonth=d=>(d.date||'')>=start&&(d.date||'')<end;
+ const beforeMonth=d=>(d.date||'')<start;
+ const deliveryValue=d=>Number(d.totalCost)||0;
+ const paymentValue=p=>Number(p.amount)||0;
+ const opening=deliveries.filter(beforeMonth).reduce((sum,d)=>sum+deliveryValue(d),0)-payments.filter(beforeMonth).reduce((sum,p)=>sum+paymentValue(p),0);
+ const monthDeliveries=deliveries.filter(inMonth);
+ const monthPayments=payments.filter(inMonth);
+ const distribution=monthDeliveries.reduce((sum,d)=>sum+deliveryValue(d),0);
+ const paid=monthPayments.reduce((sum,p)=>sum+paymentValue(p),0);
+ const closing=opening+distribution-paid;
+ const fmtMoney=n=>'Birr '+(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const monthName=new Date(year,monthNum-1,1).toLocaleDateString(lang==='am'?'am-ET':'en-US',{month:'long',year:'numeric'});
+ const rows=[
+  ...monthDeliveries.map(d=>({date:d.date||'',type:lang==='en'?'Distribution / delivery':'ስርጭት / ጭነት',description:d.material||d.item||'—',amount:deliveryValue(d)})),
+  ...monthPayments.map(p=>({date:p.date||'',type:lang==='en'?'Payment':'ክፍያ',description:p.method||'—',amount:-paymentValue(p)}))
+ ].sort((a,b)=>a.date.localeCompare(b.date));
+ const labels=lang==='en'?{title:'Monthly financial report',opening:'Opening outstanding balance',distribution:'Total distribution / deliveries',payments:'Total payments',closing:'Closing outstanding balance',date:'Date',type:'Type',description:'Description',amount:'Amount',empty:'No distribution or payment records were found for this month.',footer:'Generated from your Fabric Shop Tracker. Amounts are shown in Ethiopian Birr (Birr).'}:{title:'ወርሃዊ የገንዘብ ሪፖርት',opening:'የመክፈቻ ቀሪ ዕዳ',distribution:'ጠቅላላ ስርጭት / ጭነት',payments:'ጠቅላላ ክፍያ',closing:'የመዝጊያ ቀሪ ዕዳ',date:'ቀን',type:'ዓይነት',description:'መግለጫ',amount:'መጠን',empty:'በዚህ ወር ምንም የስርጭት ወይም የክፍያ መዝገብ አልተገኘም።',footer:'ከFabric Shop Tracker የተዘጋጀ። መጠኖች በኢትዮጵያ ብር ናቸው።'};
+ const shop=localStorage.getItem(KEYS.shop)||'Fabric Shop Tracker';
+ const owner=localStorage.getItem(KEYS.owner)||'';
+ const report=document.getElementById('monthly-report-print');
+ report.innerHTML='<h1>'+safe(shop)+'</h1><div class="report-meta">'+(owner?safe(owner)+' · ':'')+safe(labels.title)+' · '+safe(monthName)+'</div>'+
+  '<div class="report-summary">'+
+  '<div class="report-box"><span>'+labels.opening+'</span><strong>'+fmtMoney(opening)+'</strong></div>'+
+  '<div class="report-box"><span>'+labels.distribution+'</span><strong>'+fmtMoney(distribution)+'</strong></div>'+
+  '<div class="report-box"><span>'+labels.payments+'</span><strong>'+fmtMoney(paid)+'</strong></div>'+
+  '<div class="report-box"><span>'+labels.closing+'</span><strong>'+fmtMoney(closing)+'</strong></div></div>'+
+  '<h2>'+ (lang==='en'?'Monthly transactions':'ወርሃዊ ግብይቶች')+'</h2>'+
+  (rows.length?'<table><thead><tr><th>'+labels.date+'</th><th>'+labels.type+'</th><th>'+labels.description+'</th><th class="amount">'+labels.amount+'</th></tr></thead><tbody>'+
+   rows.map(r=>'<tr><td>'+safe(r.date)+'</td><td>'+safe(r.type)+'</td><td>'+safe(r.description)+'</td><td class="amount">'+fmtMoney(Math.abs(r.amount))+'</td></tr>').join('')+'</tbody></table>':'<p>'+labels.empty+'</p>')+
+  '<div class="report-footer">'+labels.footer+'</div>';
+ report.setAttribute('aria-hidden','false');
+ window.print();
+ report.setAttribute('aria-hidden','true');
+}
+document.getElementById('generate-monthly-report').onclick=generateMonthlyReport;
 document.getElementById('import-trigger').onclick=()=>document.getElementById('import-file').click();
 document.getElementById('import-file').onchange=function(){
  const file=this.files&&this.files[0];if(!file)return;const reader=new FileReader();
