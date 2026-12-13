@@ -55,6 +55,24 @@ body[data-theme="charcoal"] .field label,body[data-theme="charcoal"] .navbtn{col
 body[data-theme="charcoal"] .field input,body[data-theme="charcoal"] .field select,body[data-theme="charcoal"] .field textarea,body[data-theme="charcoal"] .search input{border-color:var(--line);background:#2d3138;color:var(--ink)}
 body[data-theme="charcoal"] .notice,body[data-theme="charcoal"] .calc,body[data-theme="charcoal"] .pill{background:#41454c;color:#e0ddd5;border-color:var(--line)}
 body[data-theme="charcoal"] .secondary{color:#f0e6d1}
+/* Six extra luxury themes */
+body[data-theme="sapphire"]{--bg:#edf1f8;--surface:#fbfcff;--ink:#172b4d;--muted:#71809a;--line:#d7e0ef;--blue:#244d88;--blue2:#173765;--soft:#dce7f6;--green:#54866f;--red:#bd6870;--amber:#b99a62}
+body[data-theme="obsidian"]{--bg:#202126;--surface:#2c2e35;--ink:#f4f1eb;--muted:#b3b0a8;--line:#484b54;--blue:#c2c5ce;--blue2:#a6abb7;--soft:#41434b;--green:#8eb59c;--red:#db8982;--amber:#d8bd83}
+body[data-theme="jade"]{--bg:#eaf2ed;--surface:#fbfff9;--ink:#183d32;--muted:#71877d;--line:#d1e2d8;--blue:#176b55;--blue2:#10503f;--soft:#d8ebe1;--green:#4f8061;--red:#b86b5f;--amber:#c49b56}
+body[data-theme="mocha"]{--bg:#f2e9df;--surface:#fffaf3;--ink:#493326;--muted:#90796a;--line:#e3d2c2;--blue:#79513a;--blue2:#5c3b2b;--soft:#eadbc9;--green:#6e8567;--red:#b86c5c;--amber:#c39a55}
+body[data-theme="lavender"]{--bg:#f1eef8;--surface:#fdfbff;--ink:#34294c;--muted:#827894;--line:#e0d9ee;--blue:#7560a4;--blue2:#584681;--soft:#e8e0f5;--green:#668b79;--red:#bd7180;--amber:#c4a05d}
+body[data-theme="arctic"]{--bg:#edf5f8;--surface:#fbfeff;--ink:#1c3b4a;--muted:#748b96;--line:#d5e5eb;--blue:#397d98;--blue2:#285f76;--soft:#dceef3;--green:#5d8c79;--red:#bd7270;--amber:#c4a365}
+body[data-theme="sapphire"] header,body[data-theme="sapphire"] .bottom-nav{background:rgba(248,250,255,.97)}
+body[data-theme="obsidian"] header,body[data-theme="obsidian"] .bottom-nav{background:rgba(39,40,46,.97)}
+body[data-theme="jade"] header,body[data-theme="jade"] .bottom-nav{background:rgba(248,255,250,.97)}
+body[data-theme="mocha"] header,body[data-theme="mocha"] .bottom-nav{background:rgba(255,249,241,.97)}
+body[data-theme="lavender"] header,body[data-theme="lavender"] .bottom-nav{background:rgba(252,249,255,.97)}
+body[data-theme="arctic"] header,body[data-theme="arctic"] .bottom-nav{background:rgba(248,253,255,.97)}
+body[data-theme="obsidian"] .field label,body[data-theme="obsidian"] .navbtn{color:var(--muted)}
+body[data-theme="obsidian"] .field input,body[data-theme="obsidian"] .field select,body[data-theme="obsidian"] .field textarea,body[data-theme="obsidian"] .search input{border-color:var(--line);background:#25272d;color:var(--ink)}
+body[data-theme="obsidian"] .notice,body[data-theme="obsidian"] .calc,body[data-theme="obsidian"] .pill{background:#3b3d45;color:#e5e2dc;border-color:var(--line)}
+body[data-theme="obsidian"] .secondary{color:#f1eee7}
+
 .theme-select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:10px 12px;font-size:16px}
 .record{cursor:pointer}.record:active{transform:scale(.995)}
 .record-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.record-filter-grid .btn{width:100%;min-width:0}.record-filter-grid .btn.active{background:var(--blue);color:#fff;box-shadow:0 4px 12px #00000012}
@@ -227,7 +245,7 @@ button,.btn,.navbtn,select{touch-action:manipulation}
   <h3 data-i="themeTitle">Choose your app theme</h3>
   <div class="field"><label data-i="themeLabel">App colour theme</label>
    <select id="theme-select" class="theme-select">
-    <option value="burgundy">Burgundy & Champagne</option><option value="honey">Golden Honey</option><option value="teal">Teal & Sand</option><option value="emerald">Emerald & Ivory</option><option value="rose">Dusty Rose</option><option value="charcoal">Charcoal & Gold</option>
+    <option value="burgundy">Burgundy & Champagne</option><option value="honey">Golden Honey</option><option value="teal">Teal & Sand</option><option value="emerald">Emerald & Ivory</option><option value="rose">Dusty Rose</option><option value="charcoal">Charcoal & Gold</option><option value="sapphire">Midnight Sapphire & Silver</option><option value="obsidian">Obsidian & Platinum</option><option value="jade">Royal Jade & Cream</option><option value="mocha">Mocha Velvet & Gold</option><option value="lavender">Lavender Luxe</option><option value="arctic">Arctic Blue & Pearl</option>
    </select>
   </div>
   <p class="hint" data-i="themeNote">Choose a colour style. Your choice is saved on this device.</p>
@@ -288,7 +306,7 @@ T.am.exportBackup='ሙሉ ባክአፕ PDF አውጣ';T.am.backupNote='የሁሉ
 T.en.monthlyReport='Monthly PDF report';T.en.reportMonth='Choose month';T.en.generateReport='Generate monthly PDF';T.en.reportHint='Choose a month, then use the print window to save or print your PDF. The report includes the opening and closing outstanding balance.';
 T.am.monthlyReport='ወርሃዊ የPDF ሪፖርት';T.am.reportMonth='ወር ይምረጡ';T.am.generateReport='ወርሃዊ PDF ፍጠር';T.am.reportHint='ወር ይምረጡ፣ ከዚያ በሚከፈተው የህትመት መስኮት PDF ያስቀምጡ ወይም ያትሙ። ሪፖርቱ የመክፈቻና የመዝጊያ ቀሪ ሂሳብን ያካትታል።';
 let lang=localStorage.getItem(KEYS.lang)||'en';
-const THEMES=['burgundy','honey','teal','emerald','rose','charcoal'];
+const THEMES=['burgundy','honey','teal','emerald','rose','charcoal','sapphire','obsidian','jade','mocha','lavender','arctic'];
 function applyTheme(name){const theme=THEMES.includes(name)?name:'burgundy';document.body.dataset.theme=theme;const picker=document.getElementById('theme-select');if(picker)picker.value=theme;localStorage.setItem('fs_theme',theme)}
 
 let deliveries=read(KEYS.del,[]),sales=read(KEYS.sal,[]),payments=read(KEYS.pay,[]);
