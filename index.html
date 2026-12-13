@@ -442,7 +442,7 @@ document.getElementById('export-data').onclick=()=>{
  const data={version:2,exportDate:new Date().toLocaleString(),deliveries,sales,payments,materials};
  report.innerHTML='<h1>'+safe(shop)+'</h1><div class="report-meta">'+(owner?safe(owner)+' · ':'')+'Full data backup · '+safe(data.exportDate)+'</div>'+
  '<div class="report-summary"><div class="report-box"><span>Deliveries</span><strong>'+deliveries.length+'</strong></div><div class="report-box"><span>Sales</span><strong>'+sales.length+'</strong></div><div class="report-box"><span>Payments</span><strong>'+payments.length+'</strong></div><div class="report-box"><span>Saved fabrics</span><strong>'+materials.length+'</strong></div></div>'+
- printableTable('Delivery records',deliveries)+printableTable('Sales records',sales)+printableTable('Payment records',payments)+printableTable('Saved fabrics and prices',materials)+
+ printableTable('DELIVERY / DISTRIBUTION RECORDS — TOTAL: Birr '+deliveries.reduce((s,d)=>s+(Number(d.totalCost)||0),0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),deliveries)+printableTable('SALES RECORDS',sales)+printableTable('PAYMENT RECORDS — TOTAL: Birr '+payments.reduce((s,p)=>s+(Number(p.amount)||0),0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),payments)+printableTable('SAVED FABRICS AND PRICES',materials)+
  '<div class="report-footer">Readable PDF snapshot of the data stored in this browser. Keep your original app data safe. This PDF cannot be imported by the app.</div>';
  report.setAttribute('aria-hidden','false');
  const oldTitle=document.title;document.title='fabric-shop-full-backup-'+today();
@@ -483,9 +483,12 @@ function generateMonthlyReport(){
   '<div class="report-box"><span>'+labels.distribution+'</span><strong>'+fmtMoney(distribution)+'</strong></div>'+
   '<div class="report-box"><span>'+labels.payments+'</span><strong>'+fmtMoney(paid)+'</strong></div>'+
   '<div class="report-box"><span>'+labels.closing+'</span><strong>'+fmtMoney(closing)+'</strong></div></div>'+
-  '<h2>'+ (lang==='en'?'Monthly transactions':'ወርሃዊ ግብይቶች')+'</h2>'+
-  (rows.length?'<table><thead><tr><th>'+labels.date+'</th><th>'+labels.type+'</th><th>'+labels.description+'</th><th class="amount">'+labels.amount+'</th></tr></thead><tbody>'+
-   rows.map(r=>'<tr><td>'+safe(r.date)+'</td><td>'+safe(r.type)+'</td><td>'+safe(r.description)+'</td><td class="amount">'+fmtMoney(Math.abs(r.amount))+'</td></tr>').join('')+'</tbody></table>':'<p>'+labels.empty+'</p>')+
+  '<h2>'+ (lang==='en'?'Delivery / Distribution Details':'የስርጭት / ጭነት ዝርዝር')+'</h2>'+
+  (monthDeliveries.length?'<table><thead><tr><th>'+labels.date+'</th><th>'+ (lang==='en'?'Fabric / item':'ጨርቅ / ዕቃ')+'</th><th>'+ (lang==='en'?'Quantity':'መጠን')+'</th><th class="amount">'+labels.amount+'</th></tr></thead><tbody>'+
+   monthDeliveries.map(d=>'<tr><td>'+safe(d.date||'')+'</td><td>'+safe(d.material||d.item||'—')+'</td><td>'+fmt(d.qty)+' '+safe(d.unit||'meter')+'</td><td class="amount">'+fmtMoney(deliveryValue(d))+'</td></tr>').join('')+'</tbody><tfoot><tr><th colspan="3">'+(lang==='en'?'TOTAL DELIVERIES':'ጠቅላላ ጭነት')+'</th><th class="amount">'+fmtMoney(distribution)+'</th></tr></tfoot></table>':'<p>'+(lang==='en'?'No delivery records for this month.':'በዚህ ወር የጭነት መዝገብ የለም።')+'</p>')+
+  '<h2>'+ (lang==='en'?'Payment Details':'የክፍያ ዝርዝር')+'</h2>'+
+  (monthPayments.length?'<table><thead><tr><th>'+labels.date+'</th><th>'+ (lang==='en'?'Payment method':'የክፍያ ዘዴ')+'</th><th>'+ (lang==='en'?'Notes':'ማስታወሻ')+'</th><th class="amount">'+labels.amount+'</th></tr></thead><tbody>'+
+   monthPayments.map(p=>'<tr><td>'+safe(p.date||'')+'</td><td>'+safe(p.method||'—')+'</td><td>'+safe(p.notes||'—')+'</td><td class="amount">'+fmtMoney(paymentValue(p))+'</td></tr>').join('')+'</tbody><tfoot><tr><th colspan="3">'+(lang==='en'?'TOTAL PAYMENTS':'ጠቅላላ ክፍያ')+'</th><th class="amount">'+fmtMoney(paid)+'</th></tr></tfoot></table>':'<p>'+(lang==='en'?'No payment records for this month.':'በዚህ ወር የክፍያ መዝገብ የለም።')+'</p>')+
   '<div class="report-footer">'+labels.footer+'</div>';
  report.setAttribute('aria-hidden','false');
  window.print();
