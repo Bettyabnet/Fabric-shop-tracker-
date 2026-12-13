@@ -128,6 +128,57 @@ button,.btn,.navbtn,select{touch-action:manipulation}
 }
 
 
+/* Atelier visual refresh: expressive typography, textile-inspired art and motion */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--font-body:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--font-display:'Playfair Display',Georgia,serif}
+body{font-family:var(--font-body)}
+h1,h2,.welcome-copy h2{font-family:var(--font-display)}
+body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:-1;border-radius:50%;filter:blur(1px);opacity:.34}
+body:before{width:280px;height:280px;top:12%;right:-150px;background:radial-gradient(circle at 35% 35%,var(--blue) 0 2px,transparent 3px),radial-gradient(circle at 65% 60%,var(--amber) 0 2px,transparent 3px),radial-gradient(ellipse at center,transparent 38%,var(--blue) 39% 40%,transparent 41%);background-size:34px 34px,43px 43px,100% 100%;transform:rotate(24deg)}
+body:after{width:230px;height:230px;bottom:10%;left:-145px;background:repeating-conic-gradient(from 12deg,var(--amber) 0 2deg,transparent 2deg 14deg);mask:radial-gradient(circle,transparent 0 28%,#000 29% 31%,transparent 32% 45%,#000 46% 48%,transparent 49%);opacity:.12}
+.welcome-art{position:relative;overflow:hidden;min-height:172px;margin:0 0 14px;padding:21px 20px;border-radius:23px;color:#fff8ed;background:linear-gradient(115deg,#2d2435 0%,#653c50 48%,#b47b66 100%);box-shadow:0 15px 34px #39263730;isolation:isolate}
+.welcome-art:before{content:"";position:absolute;z-index:-1;width:250px;height:250px;right:-60px;top:-90px;border:1px solid #ffffff55;border-radius:50%;box-shadow:0 0 0 17px #ffffff0c,0 0 0 36px #ffffff0c,0 0 0 57px #ffffff0c}
+.welcome-art:after{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(135deg,transparent 0 13px,#ffffff0b 14px 15px,transparent 16px 28px);mask-image:linear-gradient(90deg,transparent 10%,#000 100%)}
+.welcome-copy{position:relative;z-index:2}.welcome-kicker{font-size:9px;letter-spacing:2px;font-weight:800;color:#f5d7b4}.welcome-copy h2{font-size:25px;line-height:1.08;margin:9px 0 7px;letter-spacing:-.4px}.welcome-copy p{font-size:12px;margin:0;color:#f4e4dd}
+.welcome-orbit{position:absolute;right:24px;top:32px;width:108px;height:108px;border:1px solid #ffffff66;border-radius:50%;display:grid;place-items:center;animation:orbitFloat 5s ease-in-out infinite}
+.welcome-orbit:before,.welcome-orbit:after{content:"";position:absolute;border:1px solid #ffffff48;border-radius:50%;inset:12px;transform:rotate(45deg) scaleX(.55)}
+.welcome-orbit:after{transform:rotate(-45deg) scaleX(.55)}
+.welcome-orbit span{font-size:37px;filter:drop-shadow(0 4px 8px #160d1680)}
+.welcome-orbit i,.welcome-orbit b{position:absolute;color:#f8d9a9;font-style:normal}.welcome-orbit i{top:3px;right:12px}.welcome-orbit b{bottom:8px;left:5px}
+.card,.metric{transition:transform .25s ease,box-shadow .25s ease}
+.card{background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface) 91%,var(--soft)));backdrop-filter:blur(8px)}
+.card:hover,.metric:hover{transform:translateY(-3px);box-shadow:0 15px 35px #263b2d18}
+.metric{animation:riseIn .55s both}.metric:nth-child(2){animation-delay:.08s}.metric:nth-child(3){animation-delay:.16s}.metric:nth-child(4){animation-delay:.24s}
+.btn{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}.btn:active{transform:scale(.97)}
+.logo{animation:softGlow 4s ease-in-out infinite}
+.chart-card{padding:17px 16px 14px}.chart-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.chart-heading h3{margin:0 0 4px}.chart-heading p{font-size:11px;color:var(--muted);margin:0}.chart-chip{font-size:9px;font-weight:800;letter-spacing:1px;padding:6px 8px;border-radius:20px;background:var(--soft);color:var(--blue);white-space:nowrap}
+.business-chart{height:164px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;align-items:end;padding:18px 2px 0}
+.chart-month{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;min-width:0}
+.chart-bars{height:119px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px;border-bottom:1px solid var(--line);padding:0 2px}
+.chart-bar{width:min(13px,38%);min-height:3px;border-radius:7px 7px 2px 2px;transform-origin:bottom;animation:barRise .85s cubic-bezier(.2,.75,.2,1) both;box-shadow:0 3px 8px #00000012}
+.chart-bar.delivery{background:linear-gradient(180deg,#d5a77a,var(--blue))}
+.chart-bar.payment{background:linear-gradient(180deg,#a9c7a9,#60866c);animation-delay:.1s}
+.chart-month small{font-size:10px;color:var(--muted);font-weight:700}
+.chart-legend{display:flex;justify-content:center;gap:22px;margin-top:12px;font-size:11px;color:var(--muted)}
+.chart-legend span{display:flex;align-items:center;gap:6px}.chart-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}.legend-delivery{background:var(--blue)}.legend-payment{background:#7d9d7d}
+body[data-theme="rosegold"]{--bg:#f8efed;--surface:#fffaf7;--ink:#482d35;--muted:#92777c;--line:#ead8d6;--blue:#a45c68;--blue2:#814450;--soft:#f2dfe0;--green:#6c8a79;--red:#bb6b6c;--amber:#c99a69}
+body[data-theme="orchid"]{--bg:#24202e;--surface:#302b3c;--ink:#f7f0fa;--muted:#b7a9c1;--line:#50465e;--blue:#b99ad8;--blue2:#9675b8;--soft:#44384f;--green:#8eb7a3;--red:#dd8e9b;--amber:#d9b77c}
+body[data-theme="copper"]{--bg:#f1e8df;--surface:#fffaf3;--ink:#493126;--muted:#927b6b;--line:#e5d4c4;--blue:#986044;--blue2:#71452f;--soft:#efddce;--green:#71866b;--red:#b96b59;--amber:#c99c60}
+body[data-theme="ocean"]{--bg:#eaf3f5;--surface:#fbfeff;--ink:#203b49;--muted:#728b94;--line:#d4e5e9;--blue:#367b91;--blue2:#245d71;--soft:#d9edf0;--green:#5c8b7c;--red:#bd7475;--amber:#c3a16b}
+body[data-theme="orchid"] header,body[data-theme="orchid"] .bottom-nav{background:rgba(44,39,54,.97)}
+body[data-theme="orchid"] .field input,body[data-theme="orchid"] .field select,body[data-theme="orchid"] .field textarea,body[data-theme="orchid"] .search input{background:#292433;color:var(--ink);border-color:var(--line)}
+body[data-theme="orchid"] .notice,body[data-theme="orchid"] .calc,body[data-theme="orchid"] .pill{background:#44394f;color:#eee5f4;border-color:var(--line)}
+body[data-theme="rosegold"] header,body[data-theme="rosegold"] .bottom-nav{background:rgba(255,249,247,.97)}
+body[data-theme="copper"] header,body[data-theme="copper"] .bottom-nav{background:rgba(255,249,242,.97)}
+body[data-theme="ocean"] header,body[data-theme="ocean"] .bottom-nav{background:rgba(248,253,255,.97)}
+@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes barRise{from{transform:scaleY(.05);opacity:.3}to{transform:scaleY(1);opacity:1}}
+@keyframes orbitFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-7px) rotate(5deg)}}
+@keyframes softGlow{0%,100%{box-shadow:0 5px 13px #31534333}50%{box-shadow:0 7px 22px #c69b7055}}
+@media(max-width:420px){.welcome-art{min-height:160px;padding:19px 16px}.welcome-copy h2{font-size:22px}.welcome-orbit{right:13px;width:88px;height:88px;top:38px}.welcome-orbit span{font-size:30px}.business-chart{gap:5px}.chart-bars{gap:3px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
 @media print{
  @page{size:A4;margin:14mm}
  body{max-width:none!important;background:#fff!important;color:#111!important;padding:0!important;font-family:Arial,sans-serif!important}
@@ -162,6 +213,7 @@ button,.btn,.navbtn,select{touch-action:manipulation}
 <main>
 <section class="page active" id="page-dashboard">
  <div class="page-head"><div><h2 data-i="dashboard">Dashboard</h2><p data-i="overview">Your business overview</p></div><span class="pill" id="today-label"></span></div>
+ <div class="welcome-art"><div class="welcome-copy"><span class="welcome-kicker">✨ YOUR CREATIVE BUSINESS</span><h2>Make every metre<br>count beautifully.</h2><p>Small steps. Beautiful progress.</p></div><div class="welcome-orbit"><span>🧵</span><i>✦</i><b>✧</b></div></div>
  <div class="metrics">
   <div class="metric blue"><div class="ico">📦</div><div class="lbl" data-i="delivered">Total deliveries</div><strong id="m-delivered">Birr 0.00</strong></div>
   <div class="metric red"><div class="ico">🧾</div><div class="lbl" data-i="owed">Owed to supplier</div><strong id="m-owed">Birr 0.00</strong></div>
@@ -171,6 +223,7 @@ button,.btn,.navbtn,select{touch-action:manipulation}
   <div class="row"><span class="muted" data-i="paid">Payments made</span><strong id="sum-paid">Birr 0.00</strong></div><div class="divider"></div>
   <div class="row"><span data-i="remaining">Remaining balance</span><strong id="sum-owe" style="color:var(--red)">Birr 0.00</strong></div><div class="divider"></div>
  </div>
+ <div class="card chart-card"><div class="chart-heading"><div><h3>📊 Your business rhythm</h3><p>Deliveries & payments · last 6 months</p></div><span class="chart-chip">6 MONTHS</span></div><div id="business-chart" class="business-chart" role="img" aria-label="Monthly delivery and payment comparison"></div><div class="chart-legend"><span><i class="legend-delivery"></i> Deliveries</span><span><i class="legend-payment"></i> Payments</span></div></div>
  <div class="card"><h3 data-i="quickActions">Quick actions</h3><div class="form-grid">
   <button class="btn primary" onclick="showPage('delivery')" data-i="newDelivery">+ New delivery</button>
   <button class="btn secondary" onclick="showPage('fabrics')" data-i="manageFabrics">Manage fabrics</button>
@@ -245,7 +298,7 @@ button,.btn,.navbtn,select{touch-action:manipulation}
   <h3 data-i="themeTitle">Choose your app theme</h3>
   <div class="field"><label data-i="themeLabel">App colour theme</label>
    <select id="theme-select" class="theme-select">
-    <option value="burgundy">Burgundy & Champagne</option><option value="honey">Golden Honey</option><option value="teal">Teal & Sand</option><option value="emerald">Emerald & Ivory</option><option value="rose">Dusty Rose</option><option value="charcoal">Charcoal & Gold</option><option value="sapphire">Midnight Sapphire & Silver</option><option value="obsidian">Obsidian & Platinum</option><option value="jade">Royal Jade & Cream</option><option value="mocha">Mocha Velvet & Gold</option><option value="lavender">Lavender Luxe</option><option value="arctic">Arctic Blue & Pearl</option>
+    <option value="burgundy">Burgundy & Champagne</option><option value="honey">Golden Honey</option><option value="teal">Teal & Sand</option><option value="emerald">Emerald & Ivory</option><option value="rose">Dusty Rose</option><option value="charcoal">Charcoal & Gold</option><option value="sapphire">Midnight Sapphire & Silver</option><option value="obsidian">Obsidian & Platinum</option><option value="jade">Royal Jade & Cream</option><option value="mocha">Mocha Velvet & Gold</option><option value="lavender">Lavender Luxe</option><option value="arctic">Arctic Blue & Pearl</option><option value="rosegold">Rose Gold Atelier</option><option value="orchid">Midnight Orchid</option><option value="copper">Cocoa & Copper</option><option value="ocean">Ocean Pearl</option>
    </select>
   </div>
   <p class="hint" data-i="themeNote">Choose a colour style. Your choice is saved on this device.</p>
@@ -306,7 +359,7 @@ T.am.exportBackup='ሙሉ ባክአፕ PDF አውጣ';T.am.backupNote='የሁሉ
 T.en.monthlyReport='Monthly PDF report';T.en.reportMonth='Choose month';T.en.generateReport='Generate monthly PDF';T.en.reportHint='Choose a month, then use the print window to save or print your PDF. The report includes the opening and closing outstanding balance.';
 T.am.monthlyReport='ወርሃዊ የPDF ሪፖርት';T.am.reportMonth='ወር ይምረጡ';T.am.generateReport='ወርሃዊ PDF ፍጠር';T.am.reportHint='ወር ይምረጡ፣ ከዚያ በሚከፈተው የህትመት መስኮት PDF ያስቀምጡ ወይም ያትሙ። ሪፖርቱ የመክፈቻና የመዝጊያ ቀሪ ሂሳብን ያካትታል።';
 let lang=localStorage.getItem(KEYS.lang)||'en';
-const THEMES=['burgundy','honey','teal','emerald','rose','charcoal','sapphire','obsidian','jade','mocha','lavender','arctic'];
+const THEMES=['burgundy','honey','teal','emerald','rose','charcoal','sapphire','obsidian','jade','mocha','lavender','arctic','rosegold','orchid','copper','ocean'];
 function applyTheme(name){const theme=THEMES.includes(name)?name:'burgundy';document.body.dataset.theme=theme;const picker=document.getElementById('theme-select');if(picker)picker.value=theme;localStorage.setItem('fs_theme',theme)}
 
 let deliveries=read(KEYS.del,[]),sales=read(KEYS.sal,[]),payments=read(KEYS.pay,[]);
@@ -419,6 +472,17 @@ function renderDashboard(){
  const delivered=deliveries.reduce((s,d)=>s+(Number(d.totalCost)||0),0),paid=payments.reduce((s,p)=>s+(Number(p.amount)||0),0),owed=delivered-paid;
  [['m-delivered',money(delivered)],['m-owed',money(owed)],['sum-del',money(delivered)],['sum-paid',money(paid)],['sum-owe',money(owed)],['p-delivered',money(delivered)],['p-paid',money(paid)],['p-remaining',money(owed)],['count-del',deliveries.length],['count-pay',payments.length]].forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=v});
  document.getElementById('today-label').textContent=today();
+ renderBusinessChart();
+}
+function renderBusinessChart(){
+ const host=document.getElementById('business-chart');if(!host)return;
+ const now=new Date(),months=[];
+ for(let offset=5;offset>=0;offset--){const d=new Date(now.getFullYear(),now.getMonth()-offset,1);const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');months.push({key,label:d.toLocaleDateString(lang==='am'?'am-ET':'en-US',{month:'short'}),delivery:0,payment:0});}
+ const byKey=new Map(months.map(m=>[m.key,m]));
+ deliveries.forEach(d=>{const m=byKey.get(String(d.date||'').slice(0,7));if(m)m.delivery+=Number(d.totalCost)||0});
+ payments.forEach(p=>{const m=byKey.get(String(p.date||'').slice(0,7));if(m)m.payment+=Number(p.amount)||0});
+ const max=Math.max(1,...months.flatMap(m=>[m.delivery,m.payment]));
+ host.innerHTML=months.map(m=>{const dh=m.delivery?Math.max(4,m.delivery/max*100):2,ph=m.payment?Math.max(4,m.payment/max*100):2;return '<div class="chart-month" aria-label="'+safe(m.label)+': deliveries '+safe(money(m.delivery))+', payments '+safe(money(m.payment))+'"><div class="chart-bars"><div class="chart-bar delivery" style="height:'+dh+'%" title="Deliveries: '+safe(money(m.delivery))+'"></div><div class="chart-bar payment" style="height:'+ph+'%" title="Payments: '+safe(money(m.payment))+'"></div></div><small>'+safe(m.label)+'</small></div>'}).join('');
 }
 function fmt(n){return (Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2})}
 function renderRecentDeliveries(){
