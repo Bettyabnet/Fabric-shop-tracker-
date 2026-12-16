@@ -318,6 +318,7 @@ body[data-theme="ocean"] header,body[data-theme="ocean"] .bottom-nav{background:
  <div class="card">
   <h3 data-i="backup">Backup & restore</h3>
   <button class="btn primary full" id="export-data" data-i="exportBackup">Export full backup (PDF)</button>
+  <button class="btn secondary full" id="export-json" style="margin-top:9px">Export data for TEXO (JSON)</button>
   <button class="btn secondary full" id="import-trigger" style="margin-top:9px" data-i="importBackup">Import backup (JSON)</button>
   <input type="file" id="import-file" accept="application/json,.json" hidden>
   <p class="hint" data-i="backupNote">Export a readable PDF copy of all records. PDF files are for viewing and printing; use Import backup (JSON) only for restoring an older JSON backup.</p>
@@ -517,6 +518,12 @@ function printableTable(title,items){
  return '<h2>'+safe(title)+' ('+list.length+')</h2><table><thead><tr>'+keys.map(k=>'<th>'+safe(k)+'</th>').join('')+'</tr></thead><tbody>'+
  list.map(item=>'<tr>'+keys.map(k=>{const v=item?.[k];return '<td>'+safe(v&&typeof v==='object'?JSON.stringify(v):String(v??''))+'</td>'}).join('')+'</tr>').join('')+'</tbody></table>';
 }
+document.getElementById('export-json').onclick=()=>{
+ const payload={app:'Fabric Shop Tracker',backupVersion:3,exportDate:new Date().toISOString(),shop:localStorage.getItem(KEYS.shop)||'',owner:localStorage.getItem(KEYS.owner)||'',materials,deliveries,sales,payments};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download='fabric-shop-transfer-'+today()+'.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ toast(lang==='en'?'TEXO transfer file downloaded.':'የTEXO ማስተላለፊያ ፋይል ወርዷል።');
+};
 document.getElementById('export-data').onclick=()=>{
  const report=document.getElementById('monthly-report-print');
  const shop=localStorage.getItem(KEYS.shop)||'Fabric Shop Tracker';
