@@ -323,6 +323,15 @@ body[data-theme="ocean"] header,body[data-theme="ocean"] .bottom-nav{background:
   <input type="file" id="import-file" accept="application/json,.json" hidden>
   <p class="hint" data-i="backupNote">Export a readable PDF copy of all records. PDF files are for viewing and printing; use Import backup (JSON) only for restoring an older JSON backup.</p>
  </div>
+ <div class="card" id="texo-delivery-bridge-card">
+   <h3>Automatic delivery to TEXO</h3>
+   <p class="hint">Connect this app to the same TEXO workspace. New deliveries will be added to TEXO Inventory automatically.</p>
+   <div class="field"><label for="texo-bridge-url">TEXO Supabase Project URL</label><input id="texo-bridge-url" type="url" inputmode="url" autocomplete="url" placeholder="https://your-project.supabase.co" spellcheck="false"></div>
+   <div class="field"><label for="texo-bridge-key">TEXO Supabase publishable key</label><input id="texo-bridge-key" type="password" autocomplete="off" placeholder="sb_publishable_..." spellcheck="false"></div>
+   <div class="field"><label for="texo-bridge-code">6-digit code from TEXO</label><input id="texo-bridge-code" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="000000" autocomplete="one-time-code"></div>
+   <button class="btn primary full" id="texo-bridge-connect" type="button">Connect to TEXO</button>
+   <p id="texo-bridge-status" class="hint" role="status" aria-live="polite">Not connected yet.</p>
+  </div>
  <div class="card" id="cloud-sync-card">
    <h3>Automatic cloud sync</h3>
    <p class="hint">Link your two phones with a one-time code. No email or password required.</p>
@@ -785,6 +794,7 @@ function init(){
  document.getElementById('shop-caption').textContent=localStorage.getItem(KEYS.shop)||(lang==='en'?'Your business at a glance':'የንግድዎ አጠቃላይ ሁኔታ');
  renderFabrics();renderFabricOptions();renderDashboard();renderRecentDeliveries();applyLanguage();
  initCloudUI();
+ initTexoBridge();
 }
 init();
 })();
