@@ -774,6 +774,7 @@ function initTexoBridge(){
  if(key)key.value=localStorage.getItem(TEXO_BRIDGE_PUBLISHABLE_KEY)||'';
  if(btn)btn.onclick=texoBridgeConnect;
  if(localStorage.getItem(TEXO_BRIDGE_WORKSPACE_KEY)){texoBridgeStatus('Reconnecting to TEXO…');texoBridgeFlushQueue()}
+ window.addEventListener('online',()=>texoBridgeFlushQueue());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')texoBridgeFlushQueue()});
 }
 
 function init(){
