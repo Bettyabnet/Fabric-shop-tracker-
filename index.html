@@ -489,7 +489,7 @@ document.getElementById('add-delivery').onclick=()=>{
  const record={...(old||{}),id:old?.id||Date.now(),date:val('d-date')||selectedEntryDate(),item,unit,rolls,per,price,qty,totalCost,material:mat?.name||old?.material||item,notes:val('d-notes')};
  setSelectedEntryDate(record.date);
  if(editIndex!=='')deliveries[Number(editIndex)]=record;else deliveries.unshift(record);
- saveAll();resetDeliveryForm();renderDashboard();renderRecentDeliveries();renderRecords();toast(tr('saved'));
+ saveAll();if(editIndex==='')texoBridgeQueueDelivery(record);resetDeliveryForm();renderDashboard();renderRecentDeliveries();renderRecords();toast(tr('saved'));
 };
 function resetDeliveryForm(){document.getElementById('d-edit-index').value='';['d-item','d-rolls','d-per','d-notes','d-price'].forEach(id=>document.getElementById(id).value='');document.getElementById('d-fabric').value='';document.getElementById('d-date').value=selectedEntryDate();document.getElementById('add-delivery').textContent=tr('saveDelivery');document.getElementById('cancel-delivery-edit').style.display='none';updateDeliveryCalc()}
 function editDelivery(index){const d=deliveries[index];if(!d)return;document.getElementById('d-edit-index').value=String(index);setSelectedEntryDate(d.date||today());document.getElementById('d-unit').value=d.unit||'meter';document.getElementById('d-item').value=d.item||d.material||'';document.getElementById('d-rolls').value=d.rolls??1;document.getElementById('d-per').value=d.per??d.qty??0;document.getElementById('d-price').value=d.price??0;document.getElementById('d-notes').value=d.notes||'';const m=materials.find(x=>x.name===(d.material||d.item));document.getElementById('d-fabric').value=m?String(m.id):'';document.getElementById('add-delivery').textContent=lang==='en'?'Update delivery':'ጭነት አዘምን';document.getElementById('cancel-delivery-edit').style.display='block';showPage('delivery')}
@@ -708,6 +708,74 @@ async function initCloudUI(){
  if(cloudClientReady()){const {data,error}=await cloudClient.auth.getSession();if(error)cloudStatus(error.message);else if(data.session){cloudUser=data.session.user;cloudWorkspaceId=localStorage.getItem('fs_cloud_workspace_id');if(cloudWorkspaceId){cloudStatus('Reconnecting to workspace…');cloudStartPolling();await cloudPull()}else cloudStatus('Ready. Start a workspace or join with a code.')}else cloudStatus('Key saved. Start or join a workspace.')}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cloudUser&&cloudWorkspaceId)cloudPull()});
 }
+
+/* One-way Fabric Shop Tracker -> TEXO delivery bridge. */
+const TEXO_BRIDGE_URL_KEY='fs_texo_bridge_url';
+const TEXO_BRIDGE_PUBLISHABLE_KEY='fs_texo_bridge_publishable_key';
+const TEXO_BRIDGE_WORKSPACE_KEY='fs_texo_bridge_workspace_id';
+const TEXO_BRIDGE_QUEUE_KEY='fs_texo_delivery_queue';
+let texoBridgeClient=null,texoBridgeIdentity='';
+function texoBridgeStatus(message){const el=document.getElementById('texo-bridge-status');if(el)el.textContent=message}
+function texoBridgeClientReady(){
+ const urlInput=document.getElementById('texo-bridge-url'),keyInput=document.getElementById('texo-bridge-key');
+ const url=(urlInput?.value.trim()||localStorage.getItem(TEXO_BRIDGE_URL_KEY)||'').replace(/\/$/,'');
+ const key=keyInput?.value.trim()||localStorage.getItem(TEXO_BRIDGE_PUBLISHABLE_KEY)||'';
+ if(!url||!url.startsWith('https://')||!url.endsWith('.supabase.co')||url.slice(8).includes('/')){texoBridgeStatus('Enter the Project URL from the same Supabase project used by TEXO.');return false}
+ if(!key||(!key.startsWith('sb_publishable_')&&!(key.startsWith('eyJ')&&key.split('.').length===3))){texoBridgeStatus('Enter the publishable key from that same TEXO Supabase project.');return false}
+ if(!window.supabase?.createClient){texoBridgeStatus('Supabase library did not load. Reload with internet access.');return false}
+ localStorage.setItem(TEXO_BRIDGE_URL_KEY,url);localStorage.setItem(TEXO_BRIDGE_PUBLISHABLE_KEY,key);
+ const identity=url+'|'+key;
+ if(!texoBridgeClient||texoBridgeIdentity!==identity){texoBridgeClient=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});texoBridgeIdentity=identity}
+ return true;
+}
+function texoBridgeQueue(){try{return JSON.parse(localStorage.getItem(TEXO_BRIDGE_QUEUE_KEY)||'[]')}catch(e){return []}}
+function texoBridgeSaveQueue(q){localStorage.setItem(TEXO_BRIDGE_QUEUE_KEY,JSON.stringify(q))}
+async function texoBridgeConnect(){
+ try{
+  if(!texoBridgeClientReady())return;
+  const code=(document.getElementById('texo-bridge-code')?.value||'').trim();
+  if(!/^[0-9]{6}$/.test(code)){texoBridgeStatus('Enter the six-digit code shown in TEXO.');return}
+  texoBridgeStatus('Connecting securely to your TEXO workspace…');
+  let {data,error}=await texoBridgeClient.auth.getSession();if(error)throw error;
+  if(!data.session){const sign=await texoBridgeClient.auth.signInAnonymously();if(sign.error)throw sign.error}
+  const joined=await texoBridgeClient.rpc('texo_join_workspace_pair_code',{p_code:code});
+  if(joined.error)throw joined.error;
+  if(!joined.data)throw new Error('TEXO did not return a workspace. Generate a new pairing code and try again.');
+  localStorage.setItem(TEXO_BRIDGE_WORKSPACE_KEY,joined.data);
+  document.getElementById('texo-bridge-code').value='';
+  texoBridgeStatus('Paired with TEXO. Sending any waiting deliveries…');
+  await texoBridgeFlushQueue();
+ }catch(e){texoBridgeStatus(e.message||'Could not connect to TEXO.')}
+}
+async function texoBridgeFlushQueue(){
+ const workspace=localStorage.getItem(TEXO_BRIDGE_WORKSPACE_KEY);
+ if(!workspace||!texoBridgeClientReady())return;
+ let queue=texoBridgeQueue();if(!queue.length){texoBridgeStatus('Connected to TEXO. New deliveries will sync automatically.');return}
+ const remaining=[];
+ for(let i=0;i<queue.length;i++){
+  try{
+   const {data,error}=await texoBridgeClient.rpc('texo_receive_fabric_delivery',{p_workspace_id:workspace,p_delivery:queue[i]});
+   if(error)throw error;
+   if(!data||!['imported','duplicate'].includes(data.status))throw new Error('TEXO did not confirm the delivery.');
+  }catch(e){remaining.push(...queue.slice(i));texoBridgeSaveQueue(remaining);texoBridgeStatus('Delivery saved here; TEXO sync is waiting: '+(e.message||'Check internet.'));return}
+ }
+ texoBridgeSaveQueue([]);texoBridgeStatus('Connected to TEXO. All pending deliveries have been sent.');
+}
+function texoBridgeQueueDelivery(delivery){
+ const q=texoBridgeQueue();
+ if(!q.some(x=>String(x.id)===String(delivery.id)))q.push(delivery);
+ texoBridgeSaveQueue(q);
+ if(localStorage.getItem(TEXO_BRIDGE_WORKSPACE_KEY))texoBridgeFlushQueue();
+ else texoBridgeStatus('Delivery saved here. Pair with TEXO in Settings to send it automatically.');
+}
+function initTexoBridge(){
+ const url=document.getElementById('texo-bridge-url'),key=document.getElementById('texo-bridge-key'),btn=document.getElementById('texo-bridge-connect');
+ if(url)url.value=localStorage.getItem(TEXO_BRIDGE_URL_KEY)||'';
+ if(key)key.value=localStorage.getItem(TEXO_BRIDGE_PUBLISHABLE_KEY)||'';
+ if(btn)btn.onclick=texoBridgeConnect;
+ if(localStorage.getItem(TEXO_BRIDGE_WORKSPACE_KEY)){texoBridgeStatus('Reconnecting to TEXO…');texoBridgeFlushQueue()}
+}
+
 function init(){
  applyTheme(localStorage.getItem('fs_theme')||'burgundy');
  initEntryDate();
