@@ -35,33 +35,28 @@ alter table public.fs_cloud_members enable row level security;
 alter table public.fs_cloud_pair_codes enable row level security;
 alter table public.fs_cloud_snapshots enable row level security;
 
+create or replace function public.fs_is_workspace_member(p_workspace uuid)
+returns boolean language sql stable security definer set search_path = public
+as $$
+  select exists(select 1 from public.fs_cloud_members
+                where workspace_id=p_workspace and user_id=auth.uid());
+$$;
+revoke all on function public.fs_is_workspace_member(uuid) from public;
+grant execute on function public.fs_is_workspace_member(uuid) to authenticated;
+
 drop policy if exists "workspace members can read members" on public.fs_cloud_members;
 create policy "workspace members can read members" on public.fs_cloud_members
-for select to authenticated using (
-  exists (select 1 from public.fs_cloud_members mine
-          where mine.workspace_id = fs_cloud_members.workspace_id and mine.user_id = auth.uid())
-);
+for select to authenticated using (public.fs_is_workspace_member(workspace_id));
 drop policy if exists "members read own workspace" on public.fs_cloud_workspaces;
 create policy "members read own workspace" on public.fs_cloud_workspaces
-for select to authenticated using (
-  exists (select 1 from public.fs_cloud_members m
-          where m.workspace_id = fs_cloud_workspaces.id and m.user_id = auth.uid())
-);
+for select to authenticated using (public.fs_is_workspace_member(id));
 drop policy if exists "members read shared snapshot" on public.fs_cloud_snapshots;
 create policy "members read shared snapshot" on public.fs_cloud_snapshots
-for select to authenticated using (
-  exists (select 1 from public.fs_cloud_members m
-          where m.workspace_id = fs_cloud_snapshots.workspace_id and m.user_id = auth.uid())
-);
+for select to authenticated using (public.fs_is_workspace_member(workspace_id));
 drop policy if exists "members write shared snapshot" on public.fs_cloud_snapshots;
 create policy "members write shared snapshot" on public.fs_cloud_snapshots
-for all to authenticated using (
-  exists (select 1 from public.fs_cloud_members m
-          where m.workspace_id = fs_cloud_snapshots.workspace_id and m.user_id = auth.uid())
-) with check (
-  exists (select 1 from public.fs_cloud_members m
-          where m.workspace_id = fs_cloud_snapshots.workspace_id and m.user_id = auth.uid())
-);
+for all to authenticated using (public.fs_is_workspace_member(workspace_id))
+with check (public.fs_is_workspace_member(workspace_id));
 
 create or replace function public.fs_create_workspace_pair_code()
 returns table(workspace_id uuid, pair_code text, expires_at timestamptz)
