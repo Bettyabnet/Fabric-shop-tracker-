@@ -692,19 +692,22 @@ function queueCloudPush(){
 }
 async function cloudPull(){
  if(!cloudClient||!cloudUser||cloudBusy)return;
+ let pushLocal=false;
  cloudBusy=true;
  try{
   const {data,error}=await cloudClient.from('fabric_settings').select('setting_value,updated_at').eq('user_id',cloudUser.id).eq('setting_key','app_snapshot').maybeSingle();
   if(error)throw error;
-  if(!data){await cloudPushNow();return}
-  if(cloudDirty){await cloudPushNow();return}
-  if(!cloudLastUpdatedAt||new Date(data.updated_at)>new Date(cloudLastUpdatedAt)){
-   applyCloudSnapshot(data.setting_value);
-   cloudLastUpdatedAt=data.updated_at;
+  if(!data||cloudDirty){pushLocal=true}
+  else{
+   if(!cloudLastUpdatedAt||new Date(data.updated_at)>new Date(cloudLastUpdatedAt)){
+    applyCloudSnapshot(data.setting_value);
+    cloudLastUpdatedAt=data.updated_at;
+   }
+   cloudStatus('Connected · Last synced '+new Date(cloudLastUpdatedAt).toLocaleTimeString());
   }
-  cloudStatus('Connected · Last synced '+new Date(cloudLastUpdatedAt).toLocaleTimeString());
  }catch(error){cloudStatus('Cloud sync error: '+(error.message||'Please try again.'))}
  finally{cloudBusy=false}
+ if(pushLocal)await cloudPushNow();
 }
 async function cloudAfterLogin(user){
  cloudUser=user;
