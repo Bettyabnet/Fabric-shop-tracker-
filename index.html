@@ -336,6 +336,7 @@ body[data-theme="ocean"] header,body[data-theme="ocean"] .bottom-nav{background:
    <button class="btn primary" id="cloud-signin" type="button" data-i="cloudSignIn">Sign in</button>
    <button class="btn secondary" id="cloud-signup" type="button" data-i="cloudCreate">Create account</button>
   </div>
+  <button class="btn secondary full" id="cloud-resend" type="button" data-i="cloudResend" style="margin-top:9px">Resend confirmation email</button>
   <div class="form-grid" style="margin-top:9px">
    <button class="btn secondary" id="cloud-sync-now" type="button" data-i="cloudSyncNow">Sync now</button>
    <button class="btn danger" id="cloud-signout" type="button" data-i="cloudSignOut">Sign out</button>
@@ -386,6 +387,7 @@ T.en.cloudEmailLabel='Account email';
 T.en.cloudPasswordLabel='Password';
 T.en.cloudSignIn='Sign in';
 T.en.cloudCreate='Create account';
+T.en.cloudResend='Resend confirmation email';
 T.en.cloudSyncNow='Sync now';
 T.en.cloudSignOut='Sign out';
 T.am.cloudTitle='ራስ-ሰር የደመና ማመሳሰል';
@@ -395,6 +397,7 @@ T.am.cloudEmailLabel='የመለያ ኢሜይል';
 T.am.cloudPasswordLabel='የይለፍ ቃል';
 T.am.cloudSignIn='ግባ';
 T.am.cloudCreate='መለያ ፍጠር';
+T.am.cloudResend='የማረጋገጫ ኢሜይል እንደገና ላክ';
 T.am.cloudSyncNow='አሁን አመሳስል';
 T.am.cloudSignOut='ውጣ';
 
@@ -749,6 +752,16 @@ async function cloudSignUp(){
  if(data.session&&data.user){await cloudAfterLogin(data.user)}
  else{cloudStatus('Account created. Check your email for the confirmation link, then return here and sign in.')}
 }
+async function cloudResendConfirmation(){
+ if(!cloudClientReady())return;
+ const email=document.getElementById('cloud-email').value.trim();
+ if(!email){cloudStatus('Enter your account email first.');return}
+ cloudStatus('Requesting one confirmation email…');
+ const emailRedirectTo=window.location.origin+window.location.pathname;
+ const {error}=await cloudClient.auth.resend({type:'signup',email,options:{emailRedirectTo}});
+ if(error){cloudStatus(error.message);return}
+ cloudStatus('Confirmation email requested. Check your inbox and spam folder. If rate limited, wait for the hourly email allowance to reset before trying once more.');
+}
 async function cloudSyncManual(){
  if(!cloudClientReady())return;
  if(!cloudUser){const {data,error}=await cloudClient.auth.getSession();if(error){cloudStatus(error.message);return}if(data.session)cloudUser=data.session.user}
@@ -760,6 +773,7 @@ async function initCloudUI(){
  if(keyInput)keyInput.value=localStorage.getItem(CLOUD_KEY_STORAGE)||'';
  document.getElementById('cloud-signin').onclick=cloudSignIn;
  document.getElementById('cloud-signup').onclick=cloudSignUp;
+ document.getElementById('cloud-resend').onclick=cloudResendConfirmation;
  document.getElementById('cloud-sync-now').onclick=cloudSyncManual;
  document.getElementById('cloud-signout').onclick=async()=>{
   if(!cloudClientReady())return;
