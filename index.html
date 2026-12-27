@@ -330,6 +330,7 @@ body[data-theme="ocean"] header,body[data-theme="ocean"] .bottom-nav{background:
    <div class="field"><label for="texo-bridge-key">TEXO Supabase publishable key</label><input id="texo-bridge-key" type="password" autocomplete="off" placeholder="sb_publishable_..." spellcheck="false"></div>
    <div class="field"><label for="texo-bridge-code">6-digit code from TEXO</label><input id="texo-bridge-code" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="000000" autocomplete="one-time-code"></div>
    <button class="btn primary full" id="texo-bridge-connect" type="button">Connect to TEXO</button>
+   <button class="btn secondary full" id="texo-bridge-transfer-all" type="button" style="margin-top:9px">Transfer all existing deliveries to TEXO</button>
    <p id="texo-bridge-status" class="hint" role="status" aria-live="polite">Not connected yet.</p>
   </div>
  <div class="card" id="cloud-sync-card">
@@ -756,6 +757,39 @@ async function texoBridgeConnect(){
   await texoBridgeFlushQueue();
  }catch(e){texoBridgeStatus(e.message||'Could not connect to TEXO.')}
 }
+async function texoBridgeTransferAll(){
+ const button=document.getElementById('texo-bridge-transfer-all');
+ try{
+  if(!texoBridgeClientReady())return;
+  const workspace=localStorage.getItem(TEXO_BRIDGE_WORKSPACE_KEY);
+  if(!workspace){texoBridgeStatus('Connect to TEXO first using the six-digit pairing code.');return}
+  if(!Array.isArray(deliveries)||!deliveries.length){texoBridgeStatus('There are no delivery records to transfer.');return}
+  button.disabled=true;
+  let imported=0,duplicates=0,failed=0;
+  const total=deliveries.length;
+  for(let i=0;i<total;i++){
+   const d=deliveries[i];
+   const payload={...d,id:String(d.id),material:d.material||d.item||'',
+     item:d.item||d.material||'',qty:Number(d.qty)||((Number(d.rolls)||0)*(Number(d.per)||0)),
+     unit:d.unit||'meter',price:Number(d.price)||0,date:d.date||'',
+     notes:d.notes||''};
+   try{
+    const {data,error}=await texoBridgeClient.rpc('texo_receive_fabric_delivery',{p_workspace_id:workspace,p_delivery:payload});
+    if(error)throw error;
+    if(data?.status==='imported')imported++;
+    else if(data?.status==='duplicate')duplicates++;
+    else throw new Error('TEXO did not confirm delivery '+(d.id??i+1));
+   }catch(e){
+    failed++;
+    texoBridgeStatus('Transfer stopped at '+(i+1)+' of '+total+'. Imported: '+imported+', already present: '+duplicates+'. Error: '+(e.message||'Unknown error')+'. Tap transfer again after fixing the issue; duplicates will be skipped.');
+    return;
+   }
+   if((i+1)%5===0||i===total-1)texoBridgeStatus('Transferring deliveries: '+(i+1)+' / '+total+'…');
+  }
+  texoBridgeStatus('Historical transfer complete. Imported: '+imported+'. Already in TEXO: '+duplicates+'. Total checked: '+total+'.');
+ }catch(e){texoBridgeStatus(e.message||'Could not transfer the historical deliveries.')}
+ finally{button.disabled=false}
+}
 async function texoBridgeFlushQueue(){
  const workspace=localStorage.getItem(TEXO_BRIDGE_WORKSPACE_KEY);
  if(!workspace||!texoBridgeClientReady())return;
@@ -782,6 +816,7 @@ function initTexoBridge(){
  if(url)url.value=localStorage.getItem(TEXO_BRIDGE_URL_KEY)||'';
  if(key)key.value=localStorage.getItem(TEXO_BRIDGE_PUBLISHABLE_KEY)||'';
  if(btn)btn.onclick=texoBridgeConnect;
+ const transferBtn=document.getElementById('texo-bridge-transfer-all');if(transferBtn)transferBtn.onclick=texoBridgeTransferAll;
  if(localStorage.getItem(TEXO_BRIDGE_WORKSPACE_KEY)){texoBridgeStatus('Reconnecting to TEXO…');texoBridgeFlushQueue()}
  window.addEventListener('online',()=>texoBridgeFlushQueue());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')texoBridgeFlushQueue()});
 }
