@@ -324,13 +324,17 @@ body[data-theme="ocean"] header,body[data-theme="ocean"] .bottom-nav{background:
   <p class="hint" data-i="backupNote">Export a readable PDF copy of all records. PDF files are for viewing and printing; use Import backup (JSON) only for restoring an older JSON backup.</p>
  </div>
  <div class="card" id="cloud-sync-card">
-  <h3 data-i="cloudTitle">Automatic cloud sync</h3>
-  <p class="hint" data-i="cloudHint">Connect both phones to the same private account. Start on the phone that already has your records.</p>
-  <div class="field"><label data-i="cloudKeyLabel">Supabase publishable key</label><input id="cloud-key" type="password" autocomplete="off" placeholder="sb_publishable_..." spellcheck="false"></div>
-  <p class="hint">Project: leofxqxunajzcmsnuezt.supabase.co</p>
-  <div class="form-grid">
-   <div class="field"><label data-i="cloudEmailLabel">Account email</label><input id="cloud-email" type="email" autocomplete="username" placeholder="you@example.com"></div>
-   <div class="field"><label data-i="cloudPasswordLabel">Password</label><input id="cloud-password" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+   <h3>Automatic cloud sync</h3>
+   <p class="hint">Link your two phones with a one-time code. No email or password required.</p>
+   <div class="field"><label>Supabase publishable key</label><input id="cloud-key" type="password" autocomplete="off" placeholder="sb_publishable_..." spellcheck="false"></div>
+   <p class="hint">Project: leofxqxunajzcmsnuezt.supabase.co</p>
+   <button class="btn primary full" id="cloud-start" type="button">Start this phone's workspace</button>
+   <p class="hint">Use this on the first phone. It uploads this phone's data and creates a code.</p>
+   <div id="cloud-pair-result" class="hint" style="font-size:24px;font-weight:700;letter-spacing:5px;text-align:center;min-height:32px"></div>
+   <div class="field"><label>Enter pairing code on your second phone</label><input id="cloud-pair-code" inputmode="numeric" maxlength="6" placeholder="6-digit code"></div>
+   <button class="btn secondary full" id="cloud-join" type="button">Join existing workspace</button>
+   <div class="form-grid" style="margin-top:9px"><button class="btn secondary" id="cloud-sync-now" type="button">Sync now</button><button class="btn danger" id="cloud-signout" type="button">Disconnect this phone</button></div>
+   <p id="cloud-status" class="hint" role="status" aria-live="polite">Not connected yet.</p>
   </div>
   <div class="form-grid">
    <button class="btn primary" id="cloud-signin" type="button" data-i="cloudSignIn">Sign in</button>
@@ -635,164 +639,86 @@ document.getElementById('import-file').onchange=function(){
 
 const CLOUD_PROJECT_URL='https://leofxqxunajzcmsnuezt.supabase.co';
 const CLOUD_KEY_STORAGE='fs_supabase_publishable_key';
-let cloudClient=null,cloudClientKey='',cloudUser=null,cloudApplying=false,cloudDirty=false,cloudBusy=false,cloudTimer=null,cloudPollTimer=null,cloudLastUpdatedAt=null;
+let cloudClient=null,cloudClientKey='',cloudUser=null,cloudWorkspaceId=null,cloudApplying=false,cloudDirty=false,cloudBusy=false,cloudTimer=null,cloudPollTimer=null,cloudLastUpdatedAt=null;
 function cloudStatus(message){const el=document.getElementById('cloud-status');if(el)el.textContent=message}
 function cloudClientReady(){
- const input=document.getElementById('cloud-key');
- const key=(input&&input.value.trim())||localStorage.getItem(CLOUD_KEY_STORAGE)||'';
- if(!key){cloudStatus('Paste your sb_publishable_ key to begin.');return false}
- if(!key.startsWith('sb_publishable_')){cloudStatus('That does not look like a publishable key. Use sb_publishable_...');return false}
- if(!window.supabase||typeof window.supabase.createClient!=='function'){cloudStatus('The Supabase library did not load. Check your internet connection and reload.');return false}
+ const input=document.getElementById('cloud-key'),key=(input&&input.value.trim())||localStorage.getItem(CLOUD_KEY_STORAGE)||'';
+ if(!key){cloudStatus('Paste your Supabase publishable key to begin.');return false}
+ if(!key.startsWith('sb_publishable_')){cloudStatus('Use your Supabase sb_publishable_ key.');return false}
+ if(!window.supabase||typeof window.supabase.createClient!=='function'){cloudStatus('Supabase library did not load. Reload with internet access.');return false}
  localStorage.setItem(CLOUD_KEY_STORAGE,key);
- if(!cloudClient||cloudClientKey!==key){
-  cloudClient=window.supabase.createClient(CLOUD_PROJECT_URL,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  cloudClientKey=key;
- }
+ if(!cloudClient||cloudClientKey!==key){cloudClient=window.supabase.createClient(CLOUD_PROJECT_URL,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});cloudClientKey=key}
  return true;
 }
-function cloudSnapshot(){
- return {version:1,materials,deliveries,sales,payments,shop:localStorage.getItem(KEYS.shop)||'',owner:localStorage.getItem(KEYS.owner)||'',lang,theme:localStorage.getItem('fs_theme')||'burgundy'};
-}
-function applyCloudSnapshot(snapshot){
- if(!snapshot||!Array.isArray(snapshot.deliveries)||!Array.isArray(snapshot.payments)||!Array.isArray(snapshot.materials))throw new Error('Cloud backup format is not recognized.');
- cloudApplying=true;
- try{
-  deliveries=snapshot.deliveries;
-  payments=snapshot.payments;
-  sales=Array.isArray(snapshot.sales)?snapshot.sales:[];
-  materials=snapshot.materials;
-  localStorage.setItem(KEYS.del,JSON.stringify(deliveries));
-  localStorage.setItem(KEYS.sal,JSON.stringify(sales));
-  localStorage.setItem(KEYS.pay,JSON.stringify(payments));
-  localStorage.setItem(KEYS.materials,JSON.stringify(materials));
-  localStorage.setItem(KEYS.shop,snapshot.shop||'');
-  localStorage.setItem(KEYS.owner,snapshot.owner||'');
-  if(snapshot.lang==='en'||snapshot.lang==='am'){lang=snapshot.lang;localStorage.setItem(KEYS.lang,lang)}
-  if(snapshot.theme){localStorage.setItem('fs_theme',snapshot.theme);applyTheme(snapshot.theme)}
-  const shopName=document.getElementById('shop-name'),ownerName=document.getElementById('owner-name');
-  if(shopName)shopName.value=snapshot.shop||'';
-  if(ownerName)ownerName.value=snapshot.owner||'';
-  applyLanguage();renderFabrics();renderDashboard();renderRecentDeliveries();renderRecords();
+function cloudSnapshot(){return {version:2,materials,deliveries,sales,payments,shop:localStorage.getItem(KEYS.shop)||'',owner:localStorage.getItem(KEYS.owner)||'',lang,theme:localStorage.getItem('fs_theme')||'burgundy'}}
+function applyCloudSnapshot(s){
+ if(!s||!Array.isArray(s.deliveries)||!Array.isArray(s.payments)||!Array.isArray(s.materials))throw new Error('Cloud data format is not recognized.');
+ cloudApplying=true;try{
+ deliveries=s.deliveries;payments=s.payments;sales=Array.isArray(s.sales)?s.sales:[];materials=s.materials;
+ localStorage.setItem(KEYS.del,JSON.stringify(deliveries));localStorage.setItem(KEYS.sal,JSON.stringify(sales));localStorage.setItem(KEYS.pay,JSON.stringify(payments));localStorage.setItem(KEYS.materials,JSON.stringify(materials));
+ localStorage.setItem(KEYS.shop,s.shop||'');localStorage.setItem(KEYS.owner,s.owner||'');
+ if(s.lang==='en'||s.lang==='am'){lang=s.lang;localStorage.setItem(KEYS.lang,lang)}
+ if(s.theme){localStorage.setItem('fs_theme',s.theme);applyTheme(s.theme)}
+ const sn=document.getElementById('shop-name'),on=document.getElementById('owner-name');if(sn)sn.value=s.shop||'';if(on)on.value=s.owner||'';
+ applyLanguage();renderFabrics();renderDashboard();renderRecentDeliveries();renderRecords();
  }finally{cloudApplying=false}
 }
 async function cloudPushNow(){
- if(!cloudClient||!cloudUser||cloudBusy)return;
- cloudBusy=true;
- try{
-  const payload={user_id:cloudUser.id,setting_key:'app_snapshot',setting_value:cloudSnapshot(),updated_at:new Date().toISOString()};
-  const {data,error}=await cloudClient.from('fabric_settings').upsert(payload,{onConflict:'user_id,setting_key'}).select('updated_at').single();
-  if(error)throw error;
-  cloudLastUpdatedAt=data.updated_at;cloudDirty=false;
-  cloudStatus('Connected · Last synced '+new Date(data.updated_at).toLocaleTimeString());
- }catch(error){cloudDirty=true;cloudStatus('Sync waiting: '+(error.message||'Check your connection.'))}
- finally{cloudBusy=false}
+ if(!cloudClient||!cloudUser||!cloudWorkspaceId||cloudBusy)return;cloudBusy=true;
+ try{const p={workspace_id:cloudWorkspaceId,payload:cloudSnapshot(),updated_at:new Date().toISOString(),updated_by:cloudUser.id};
+ const {data,error}=await cloudClient.from('fs_cloud_snapshots').upsert(p,{onConflict:'workspace_id'}).select('updated_at').single();
+ if(error)throw error;cloudLastUpdatedAt=data.updated_at;cloudDirty=false;cloudStatus('Connected · Last synced '+new Date(data.updated_at).toLocaleTimeString());
+ }catch(e){cloudDirty=true;cloudStatus('Sync waiting: '+(e.message||'Check connection.'))}finally{cloudBusy=false}
 }
-function queueCloudPush(){
- if(cloudApplying||!cloudUser)return;
- cloudDirty=true;
- clearTimeout(cloudTimer);
- cloudTimer=setTimeout(cloudPushNow,700);
-}
+function queueCloudPush(){if(cloudApplying||!cloudUser||!cloudWorkspaceId)return;cloudDirty=true;clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudPushNow,700)}
 async function cloudPull(){
- if(!cloudClient||!cloudUser||cloudBusy)return;
- let pushLocal=false;
- cloudBusy=true;
- try{
-  const {data,error}=await cloudClient.from('fabric_settings').select('setting_value,updated_at').eq('user_id',cloudUser.id).eq('setting_key','app_snapshot').maybeSingle();
-  if(error)throw error;
-  if(!data||cloudDirty){pushLocal=true}
-  else{
-   if(!cloudLastUpdatedAt||new Date(data.updated_at)>new Date(cloudLastUpdatedAt)){
-    applyCloudSnapshot(data.setting_value);
-    cloudLastUpdatedAt=data.updated_at;
-   }
-   cloudStatus('Connected · Last synced '+new Date(cloudLastUpdatedAt).toLocaleTimeString());
-  }
- }catch(error){cloudStatus('Cloud sync error: '+(error.message||'Please try again.'))}
- finally{cloudBusy=false}
- if(pushLocal)await cloudPushNow();
+ if(!cloudClient||!cloudUser||!cloudWorkspaceId||cloudBusy)return;cloudBusy=true;
+ try{const {data,error}=await cloudClient.from('fs_cloud_snapshots').select('payload,updated_at').eq('workspace_id',cloudWorkspaceId).maybeSingle();if(error)throw error;
+ if(data&&(!cloudLastUpdatedAt||new Date(data.updated_at)>new Date(cloudLastUpdatedAt))&&!cloudDirty){applyCloudSnapshot(data.payload);cloudLastUpdatedAt=data.updated_at}
+ else if(cloudDirty){cloudBusy=false;await cloudPushNow();return}
+ if(data)cloudStatus('Connected · Last synced '+new Date(data.updated_at).toLocaleTimeString());
+ }catch(e){cloudStatus('Cloud sync error: '+(e.message||'Please try again.'))}finally{cloudBusy=false}
 }
-async function cloudAfterLogin(user){
- cloudUser=user;
- cloudStatus('Signed in. Checking your cloud records…');
- try{
-  const {data,error}=await cloudClient.from('fabric_settings').select('setting_value,updated_at').eq('user_id',user.id).eq('setting_key','app_snapshot').maybeSingle();
-  if(error)throw error;
-  if(data){
-   applyCloudSnapshot(data.setting_value);
-   cloudLastUpdatedAt=data.updated_at;
-   cloudDirty=false;
-   cloudStatus('Connected · Your cloud records are loaded.');
-  }else{
-   cloudDirty=true;
-   await cloudPushNow();
-   cloudStatus('Connected · This phone’s records have been uploaded.');
-  }
-  if(cloudPollTimer)clearInterval(cloudPollTimer);
-  cloudPollTimer=setInterval(()=>{if(document.visibilityState==='visible')cloudPull()},12000);
- }catch(error){cloudStatus('Could not sync: '+(error.message||'Check your database policies.'))}
+async function cloudEnsureAnonymous(){
+ if(!cloudClientReady())return false;const {data,error}=await cloudClient.auth.getSession();if(error){cloudStatus(error.message);return false}
+ if(data.session){cloudUser=data.session.user;return true}
+ cloudStatus('Connecting this phone…');const r=await cloudClient.auth.signInAnonymously();
+ if(r.error){cloudStatus(r.error.message+' Enable Anonymous Sign-Ins in Supabase Authentication settings.');return false}
+ cloudUser=r.data.user;return true;
 }
-async function cloudSignIn(){
- if(!cloudClientReady())return;
- const email=document.getElementById('cloud-email').value.trim(),password=document.getElementById('cloud-password').value;
- if(!email||!password){cloudStatus('Enter your email and password.');return}
- cloudStatus('Signing in…');
- const {data,error}=await cloudClient.auth.signInWithPassword({email,password});
- if(error){cloudStatus(error.message);return}
- await cloudAfterLogin(data.user);
+function cloudStartPolling(){if(cloudPollTimer)clearInterval(cloudPollTimer);cloudPollTimer=setInterval(()=>{if(document.visibilityState==='visible')cloudPull()},12000)}
+async function cloudStartWorkspace(){
+ if(!await cloudEnsureAnonymous())return;cloudStatus('Creating private workspace…');
+ const {data,error}=await cloudClient.rpc('fs_create_workspace_pair_code');if(error){cloudStatus(error.message);return}
+ const row=Array.isArray(data)?data[0]:data;if(!row){cloudStatus('Could not create pairing code.');return}
+ cloudWorkspaceId=row.workspace_id;localStorage.setItem('fs_cloud_workspace_id',cloudWorkspaceId);cloudDirty=true;await cloudPushNow();
+ document.getElementById('cloud-pair-result').textContent=row.pair_code;
+ cloudStatus('Workspace created. Enter this code on your second phone within 10 minutes.');cloudStartPolling();
 }
-async function cloudSignUp(){
- if(!cloudClientReady())return;
- const email=document.getElementById('cloud-email').value.trim(),password=document.getElementById('cloud-password').value;
- if(!email||password.length<8){cloudStatus('Enter your email and a password with at least 8 characters.');return}
- cloudStatus('Creating your private account…');
- const emailRedirectTo=window.location.origin+window.location.pathname;
- const {data,error}=await cloudClient.auth.signUp({email,password,options:{emailRedirectTo}});
- if(error){cloudStatus(error.message);return}
- if(data.session&&data.user){await cloudAfterLogin(data.user)}
- else{cloudStatus('Account created. Check your email for the confirmation link, then return here and sign in.')}
-}
-async function cloudResendConfirmation(){
- if(!cloudClientReady())return;
- const email=document.getElementById('cloud-email').value.trim();
- if(!email){cloudStatus('Enter your account email first.');return}
- cloudStatus('Requesting one confirmation email…');
- const emailRedirectTo=window.location.origin+window.location.pathname;
- const {error}=await cloudClient.auth.resend({type:'signup',email,options:{emailRedirectTo}});
- if(error){cloudStatus(error.message);return}
- cloudStatus('Confirmation email requested. Check your inbox and spam folder. If rate limited, wait for the hourly email allowance to reset before trying once more.');
+async function cloudJoinWorkspace(){
+ const code=document.getElementById('cloud-pair-code').value.trim();if(!/^[0-9]{6}$/.test(code)){cloudStatus('Enter the six-digit pairing code.');return}
+ if(!await cloudEnsureAnonymous())return;cloudStatus('Checking pairing code…');
+ const {data,error}=await cloudClient.rpc('fs_join_workspace_pair_code',{p_code:code});if(error){cloudStatus(error.message);return}
+ cloudWorkspaceId=data;localStorage.setItem('fs_cloud_workspace_id',data);
+ const {data:record,error:readError}=await cloudClient.from('fs_cloud_snapshots').select('payload,updated_at').eq('workspace_id',data).maybeSingle();
+ if(readError){cloudStatus(readError.message);return}if(!record){cloudStatus('First phone has not uploaded its data yet.');return}
+ if(!confirm('Load the first phone’s cloud data onto this phone? This replaces data currently stored in this browser.'))return;
+ applyCloudSnapshot(record.payload);cloudLastUpdatedAt=record.updated_at;cloudStatus('This phone is linked and synced.');cloudStartPolling();
 }
 async function cloudSyncManual(){
- if(!cloudClientReady())return;
- if(!cloudUser){const {data,error}=await cloudClient.auth.getSession();if(error){cloudStatus(error.message);return}if(data.session)cloudUser=data.session.user}
- if(!cloudUser){cloudStatus('Please sign in first.');return}
+ if(!await cloudEnsureAnonymous())return;if(!cloudWorkspaceId)cloudWorkspaceId=localStorage.getItem('fs_cloud_workspace_id');
+ if(!cloudWorkspaceId){cloudStatus('Start a workspace or join with a pairing code first.');return}
  if(cloudDirty)await cloudPushNow();else await cloudPull();
 }
 async function initCloudUI(){
- const keyInput=document.getElementById('cloud-key');
- if(keyInput)keyInput.value=localStorage.getItem(CLOUD_KEY_STORAGE)||'';
- document.getElementById('cloud-signin').onclick=cloudSignIn;
- document.getElementById('cloud-signup').onclick=cloudSignUp;
- document.getElementById('cloud-resend').onclick=cloudResendConfirmation;
- document.getElementById('cloud-sync-now').onclick=cloudSyncManual;
- document.getElementById('cloud-signout').onclick=async()=>{
-  if(!cloudClientReady())return;
-  const {error}=await cloudClient.auth.signOut();
-  if(error){cloudStatus(error.message);return}
-  cloudUser=null;cloudLastUpdatedAt=null;cloudDirty=false;
-  if(cloudPollTimer)clearInterval(cloudPollTimer);
-  cloudStatus('Signed out. This phone keeps its local copy.');
- };
- keyInput.addEventListener('change',()=>{localStorage.setItem(CLOUD_KEY_STORAGE,keyInput.value.trim());cloudClient=null;cloudClientKey='';cloudStatus('Publishable key saved on this phone. Sign in to connect.')});
- if(cloudClientReady()){
-  const {data,error}=await cloudClient.auth.getSession();
-  if(error)cloudStatus(error.message);
-  else if(data.session)await cloudAfterLogin(data.session.user);
-  else cloudStatus('Key saved. Sign in or create your shared account.');
- }
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cloudUser)cloudPull()});
+ const keyInput=document.getElementById('cloud-key');if(keyInput)keyInput.value=localStorage.getItem(CLOUD_KEY_STORAGE)||'';
+ document.getElementById('cloud-start').onclick=cloudStartWorkspace;document.getElementById('cloud-join').onclick=cloudJoinWorkspace;document.getElementById('cloud-sync-now').onclick=cloudSyncManual;
+ document.getElementById('cloud-signout').onclick=async()=>{if(!cloudClientReady())return;const {error}=await cloudClient.auth.signOut();if(error){cloudStatus(error.message);return}
+ cloudUser=null;cloudWorkspaceId=null;cloudLastUpdatedAt=null;cloudDirty=false;localStorage.removeItem('fs_cloud_workspace_id');if(cloudPollTimer)clearInterval(cloudPollTimer);cloudStatus('Disconnected. Local data stays on this phone.')};
+ keyInput.addEventListener('change',()=>{localStorage.setItem(CLOUD_KEY_STORAGE,keyInput.value.trim());cloudClient=null;cloudClientKey='';cloudStatus('Publishable key saved. Start or join a workspace.')});
+ if(cloudClientReady()){const {data,error}=await cloudClient.auth.getSession();if(error)cloudStatus(error.message);else if(data.session){cloudUser=data.session.user;cloudWorkspaceId=localStorage.getItem('fs_cloud_workspace_id');if(cloudWorkspaceId){cloudStatus('Reconnecting to workspace…');cloudStartPolling();await cloudPull()}else cloudStatus('Ready. Start a workspace or join with a code.')}else cloudStatus('Key saved. Start or join a workspace.')}
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cloudUser&&cloudWorkspaceId)cloudPull()});
 }
-
 function init(){
  applyTheme(localStorage.getItem('fs_theme')||'burgundy');
  initEntryDate();
