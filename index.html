@@ -743,7 +743,8 @@ async function cloudSignUp(){
  const email=document.getElementById('cloud-email').value.trim(),password=document.getElementById('cloud-password').value;
  if(!email||password.length<8){cloudStatus('Enter your email and a password with at least 8 characters.');return}
  cloudStatus('Creating your private account…');
- const {data,error}=await cloudClient.auth.signUp({email,password});
+ const emailRedirectTo=window.location.origin+window.location.pathname;
+ const {data,error}=await cloudClient.auth.signUp({email,password,options:{emailRedirectTo}});
  if(error){cloudStatus(error.message);return}
  if(data.session&&data.user){await cloudAfterLogin(data.user)}
  else{cloudStatus('Account created. Check your email for the confirmation link, then return here and sign in.')}
